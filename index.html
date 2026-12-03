@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아니마토 만돌린 앙상블 · Animato Mandolin Ensemble</title>
+<meta name="description" content="2009년 창단한 만돌린 실내악단. 바로크 현악 실내악과 만돌린 오리지널 레퍼토리를 연주하며, 2015년 제1회부터 2026년 제11회까지 정기연주회를 이어 왔습니다.">
+<link rel="canonical" href="https://animatomandolin.kr/">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://animatomandolin.kr/">
+<meta property="og:site_name" content="아니마토 만돌린 앙상블">
+<meta property="og:title" content="아니마토 만돌린 앙상블 · Animato Mandolin Ensemble">
+<meta property="og:description" content="2009년 창단 · 제11회 정기연주회. 바로크 현악 실내악과 만돌린 오리지널 레퍼토리를 연주하는 만돌린 실내악단.">
+<meta property="og:image" content="https://animatomandolin.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="아니마토 만돌린 앙상블 · Animato Mandolin Ensemble">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아니마토 만돌린 앙상블">
+<meta name="twitter:description" content="2009년 창단 · 제11회 정기연주회. 만돌린 실내악단 아니마토 만돌린 앙상블.">
+<meta name="twitter:image" content="https://animatomandolin.kr/og.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --ink:#05080f;
+  --ink-2:#080d1c;
+  --navy:#0b1226;
+  --ivory:#f2ecdd;
+  --ivory-2:#c9c4b6;
+  --mute:#8b8a9c;
+  --gold:#c9a66b;
+  --gold-lt:#e2c290;
+  --dawn:#e7ba93;
+  --star:#ef3c8b;
+  --slate:#111827;
+  --slate-2:#161d2e;
+  --slate-3:#0d1422;
+  --slate-ink:#f4eee0;
+  --slate-2ink:rgba(242,236,221,.76);
+  --slate-line:rgba(201,166,107,.26);
+  --slate-hair:rgba(242,236,221,.10);
+  --slate-mute:rgba(242,236,221,.68);
+  --serif:"Nanum Myeongjo",serif;
+  --sans:"Noto Sans KR",sans-serif;
+  --latin:"Cormorant Garamond",serif;
+  --mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--ivory);
+  font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.9;
+  letter-spacing:.004em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+section[id],footer[id]{scroll-margin-top:132px}
+::selection{background:rgba(201,166,107,.32)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--gold-lt);outline-offset:4px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 56px}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.lbl.dim{color:rgba(242,236,221,.42)}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.1vw,44px);line-height:1.32}
+h3{font-size:21px;line-height:1.5}
+p{margin:0}
+.lead{color:rgba(242,236,221,.74);font-size:16px;line-height:1.95}
+
+/* ───────── 상단 */
+.top{
+  position:fixed;top:0;left:0;right:0;z-index:80;
+  display:flex;align-items:center;gap:36px;
+  padding:24px 56px;transition:background .45s ease,padding .45s ease,border-color .45s ease,backdrop-filter .45s ease;
+  border-bottom:1px solid transparent;
+}
+.top.on{background:rgba(5,8,15,.86);backdrop-filter:blur(18px) saturate(120%);padding:14px 56px;border-bottom-color:rgba(201,166,107,.2)}
+.brand{width:150px;flex:0 0 auto;color:#f6f0e2;display:block}
+.brand svg{width:100%;height:auto;display:block}
+.top nav{display:flex;gap:26px;margin-left:auto}
+.top nav a{font-size:12.5px;letter-spacing:.02em;color:rgba(242,236,221,.72);position:relative;padding-bottom:5px;transition:color .3s;white-space:nowrap}
+.top nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .35s ease}
+.top nav a:hover{color:#fff}
+.top nav a:hover::after{right:0}
+.top .cta{
+  border:1px solid rgba(201,166,107,.5);padding:11px 20px;
+  font-size:12px;letter-spacing:.06em;color:#f6f0e2;transition:.35s;white-space:nowrap;
+}
+.top .cta:hover{background:var(--gold);border-color:var(--gold);color:#0a0d14}
+
+/* ───────── 첫 화면 */
+.hero{
+  position:relative;min-height:min(900px,100svh);display:flex;flex-direction:column;
+  justify-content:flex-end;padding-top:150px;overflow:hidden;isolation:isolate;
+}
+.hero-bg{position:absolute;inset:0;z-index:-3}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:54% 40%;transform:scale(1.03);filter:contrast(1.04) saturate(1.05) brightness(1.04);animation:drift 46s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.2%,-.8%,0)}}
+.hero-veil{position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(720px 440px at 24% 66%,rgba(5,8,15,.62) 0%,rgba(5,8,15,.34) 52%,rgba(5,8,15,0) 78%),
+    linear-gradient(180deg,rgba(5,8,15,.72) 0%,rgba(5,8,15,.18) 12%,rgba(5,8,15,0) 24%),
+    linear-gradient(0deg,rgba(5,8,15,.97) 0%,rgba(5,8,15,.86) 16%,rgba(5,8,15,.52) 34%,rgba(5,8,15,.14) 50%,rgba(5,8,15,0) 62%),
+    linear-gradient(90deg,rgba(5,8,15,.82) 0%,rgba(5,8,15,.56) 26%,rgba(5,8,15,.2) 46%,rgba(5,8,15,.02) 62%,rgba(5,8,15,0) 74%);
+}
+.dawn{position:absolute;z-index:-1;right:-10%;bottom:-34%;width:1150px;height:820px;
+  background:radial-gradient(closest-side,rgba(232,188,148,.34),rgba(201,166,107,.12) 46%,transparent 74%);
+  filter:blur(34px);pointer-events:none;animation:glow 28s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.66;transform:translate3d(0,12px,0) scale(.96)}to{opacity:.96;transform:translate3d(-3%,-3%,0) scale(1.08)}}
+.hero .wrap{width:100%}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:40px;align-items:end;margin-top:auto;padding-bottom:46px}
+.hero-copy{max-width:640px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#f7f0e2;text-shadow:0 1px 16px rgba(5,8,15,.95)}
+.eyebrow i{display:block;width:52px;height:1px;background:linear-gradient(90deg,rgba(226,194,144,.95),rgba(226,194,144,.2))}
+.hero h1{margin-top:14px;font-size:clamp(36px,4.25vw,58px);line-height:1.26;letter-spacing:-.03em;color:#f8f2e4;text-shadow:0 1px 3px rgba(5,8,15,.9),0 6px 34px rgba(5,8,15,.65)}
+.hero .latin{margin-top:10px;font-family:var(--latin);font-style:italic;font-size:clamp(18px,1.7vw,22px);letter-spacing:.02em;color:var(--gold-lt)}
+.hero-sub{margin-top:16px;max-width:32em;font-size:14.5px;line-height:1.85;color:rgba(245,238,225,.82);text-shadow:0 1px 18px rgba(5,8,15,.9)}
+.bill{display:flex;flex-wrap:wrap;align-items:baseline;margin:22px 0 0;padding-top:14px;border-top:1px solid rgba(201,166,107,.34);max-width:760px}
+.bill > div{display:flex;align-items:baseline;gap:9px;padding-right:20px;margin-right:20px;border-right:1px solid rgba(242,236,221,.18)}
+.bill > div:last-child{border-right:0;margin-right:0;padding-right:0}
+.bill dt{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,166,107,.88)}
+.bill dd{margin:0;font-size:13.5px;color:rgba(242,236,221,.88);letter-spacing:.01em}
+.acts{display:flex;align-items:center;gap:26px;margin-top:24px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:11px;background:var(--ivory);color:#0a0d14;
+  padding:15px 26px;font-size:13.5px;letter-spacing:.02em;transition:.35s;border:1px solid var(--ivory)}
+.btn svg{width:9px;height:11px;fill:currentColor}
+.btn:hover{background:var(--gold-lt);border-color:var(--gold-lt)}
+.tlink{font-size:13px;color:rgba(250,245,235,.92);border-bottom:1px solid rgba(201,166,107,.55);padding-bottom:4px;transition:.3s;text-shadow:0 1px 14px rgba(5,8,15,.8)}
+.tlink:hover{color:#fff;border-color:#fff}
+.seal{justify-self:end;width:256px;padding:20px 22px 15px;background:linear-gradient(168deg,#f8f3e7 0%,#eee7d5 100%);color:#16191f;box-shadow:0 30px 54px -32px rgba(0,0,0,.8)}
+.seal-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.seal .num{font-family:var(--latin);font-weight:400;font-size:46px;line-height:.78;letter-spacing:.05em;color:#9a7a45}
+.seal-k{font-family:var(--mono);font-size:8px;line-height:1.9;letter-spacing:.18em;text-transform:uppercase;color:#5c594f;text-align:right;padding-bottom:3px}
+.seal-rule{height:1px;background:#cec3aa;margin:13px 0 10px}
+.seal-dl{margin:0}
+.seal-dl > div{display:flex;align-items:baseline;gap:7px;padding:4px 0}
+.seal-dl dt{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:#94753f;flex:0 0 24px}
+.seal-dl dd{margin:0;font-size:10.8px;line-height:1.65;color:#23262c}
+.seal-foot{margin-top:11px;padding-top:9px;border-top:1px solid #dcd2bb;font-size:9.4px;line-height:1.7;letter-spacing:.01em;color:#6b675c}
+.m-bill{display:none}
+.billstrip{position:relative;border-top:1px solid rgba(201,166,107,.26);background:linear-gradient(180deg,rgba(5,8,15,.28),rgba(5,8,15,.86));backdrop-filter:blur(6px)}
+.billstrip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-top:18px;padding-bottom:20px}
+.billstrip .it{padding:0 32px;border-left:1px solid rgba(242,236,221,.16)}
+.billstrip .it:first-child{padding-left:0;border-left:0}
+.billstrip small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(201,166,107,.9);margin-bottom:7px}
+.billstrip span{display:block;font-family:var(--serif);font-size:15.5px;color:rgba(242,236,221,.94)}
+
+/* ───────── 01 앙상블 */
+.about{position:relative;padding:100px 0 92px;background:linear-gradient(180deg,#05080f 0%,#070b17 62%,#070b17 100%)}
+.about::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;z-index:2;
+  background:linear-gradient(90deg,rgba(242,236,221,0) 0%,rgba(242,236,221,.1) 22%,rgba(242,236,221,.14) 50%,rgba(242,236,221,.1) 78%,rgba(242,236,221,0) 100%)}
+.about-in{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:66px;align-items:center}
+.about h2{margin-top:18px;color:#f4eee0}
+.about .lead{margin-top:20px;max-width:33em}
+.about .lead + .lead{margin-top:13px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin:32px 0 0;padding-top:6px;border-top:1px solid rgba(242,236,221,.14)}
+.facts > div{padding:13px 0 11px;border-bottom:1px solid rgba(242,236,221,.08)}
+.facts dt{font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(201,166,107,.92)}
+.facts dd{margin:6px 0 0;font-size:13.8px;line-height:1.7;color:rgba(242,236,221,.86)}
+.about-fig{margin:0}
+.about-fig .ph{position:relative}
+.about-fig .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(201,166,107,.24);pointer-events:none}
+.about-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 48%;filter:contrast(1.03) saturate(1.02) brightness(1.05)}
+.about-fig figcaption{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:rgba(242,236,221,.46)}
+
+/* ───────── 공통 섹션 */
+.sec{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px;padding-bottom:34px;border-bottom:1px solid rgba(242,236,221,.12);margin-bottom:46px}
+.sec-head h2{margin-top:18px;color:#f4eee0}
+.sec-head .lead{margin-top:18px;max-width:36em}
+.sec-head .aside{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(242,236,221,.4);text-align:right;line-height:2}
+
+/* ───────── 02 프로그램 */
+.prog{position:relative;color:var(--slate-ink);padding:104px 0 112px;
+  border-top:1px solid rgba(201,166,107,.18);border-bottom:1px solid rgba(242,236,221,.07);
+  background:
+    radial-gradient(120% 74% at 14% -6%,rgba(201,166,107,.11) 0%,rgba(201,166,107,.035) 34%,rgba(201,166,107,0) 62%),
+    radial-gradient(90% 60% at 88% 104%,rgba(231,186,147,.07) 0%,rgba(231,186,147,0) 58%),
+    linear-gradient(180deg,var(--slate-3) 0%,var(--slate) 34%,#141b2b 74%,var(--slate-2) 100%);}
+.prog::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");}
+.prog > *{position:relative}
+.prog .lbl{color:var(--gold-lt)}
+.prog-head{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;padding-bottom:38px;border-bottom:1px solid var(--slate-line)}
+.prog-head h2{margin-top:16px;color:#f8f2e4}
+.prog-meta{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--slate-mute)}
+.prog-note{padding-top:6px}
+.prog-note dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.prog-note p{font-size:14.5px;line-height:1.95;color:var(--slate-2ink);max-width:34em}
+.prog-note p + p{margin-top:12px}
+.prog-body{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px}
+.part{padding:0 48px}
+.part:first-child{padding-left:0}
+.part + .part{border-left:1px solid var(--slate-hair)}
+.part .roman{font-family:var(--latin);font-size:38px;line-height:1;color:var(--gold);letter-spacing:.04em}
+.part h3{margin-top:12px;font-family:var(--serif);font-size:24px;color:#f6f0e2}
+.part .sub{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--slate-mute)}
+.mvt{list-style:none;margin:26px 0 0;padding:0}
+.mvt li{display:flex;align-items:baseline;gap:12px;padding:9px 0;font-size:14.5px;color:#e9e3d4}
+.mvt li + li{border-top:1px solid rgba(242,236,221,.09)}
+.mvt .n{font-family:var(--mono);font-size:10px;color:rgba(201,166,107,.9);width:26px;flex:0 0 26px}
+.mvt .t{flex:0 1 auto}
+.mvt .dots{flex:1 1 20px;min-width:20px;border-bottom:1px dotted rgba(201,166,107,.34);transform:translateY(-4px)}
+.mvt .c{font-family:var(--latin);font-style:italic;font-size:13.5px;color:#aca290;white-space:nowrap}
+.mvt .enc{margin-top:10px}
+.mvt .enc .n{font-size:9px;letter-spacing:.1em}
+.perf{display:grid;grid-template-columns:auto 1fr;gap:28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--slate-line);font-size:12.5px;color:var(--slate-2ink)}
+.perf dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.perf dd{margin:0;line-height:2}
+.perf dd b{font-weight:400;color:#f6f0e2;font-family:var(--serif);font-size:13.5px;letter-spacing:0}
+.perf dd .sep{color:rgba(201,166,107,.5);margin:0 10px}
+.perf .prow{display:block}
+.perf .prow b{display:inline-block;min-width:56px;margin-right:8px}
+.perf .who{white-space:nowrap}
+
+/* ───────── 03 연주 영상 */
+.media{background:linear-gradient(180deg,#070b17 0%,#0a1020 55%,#080c19 100%);position:relative}
+.media-grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.78fr);gap:56px;align-items:start}
+.film a{display:block;border:1px solid rgba(201,166,107,.24);padding:10px;background:rgba(255,255,255,.02);transition:.45s}
+.film a:hover{border-color:rgba(201,166,107,.6);background:rgba(255,255,255,.04)}
+.film .th{position:relative;overflow:hidden;background:#05080f}
+.film .th img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
+.film a:hover .th img{transform:scale(1.03)}
+.film .tri{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.75);background:rgba(5,8,15,.34);backdrop-filter:blur(4px);display:grid;place-items:center;transition:.35s}
+.film .tri::before{content:"";width:0;height:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.film a:hover .tri{background:rgba(201,166,107,.85);border-color:#fff}
+.film figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:16px}
+.film figcaption .t{font-family:var(--serif);font-size:19px;color:#f2ecdd}
+.film figcaption .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:rgba(242,236,221,.45);white-space:nowrap}
+.tracks{list-style:none;margin:0;padding:0;border-top:1px solid rgba(242,236,221,.14)}
+.tracks li{border-bottom:1px solid rgba(242,236,221,.1)}
+.tracks a{display:grid;grid-template-columns:26px 1fr auto;gap:14px;align-items:baseline;padding:16px 0;transition:.3s}
+.tracks a:hover{padding-left:6px}
+.tracks .n{font-family:var(--mono);font-size:10px;color:var(--gold)}
+.tracks .t{font-family:var(--serif);font-size:16px;color:rgba(242,236,221,.92);line-height:1.5}
+.tracks .t small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.03em;color:rgba(242,236,221,.42);margin-top:4px}
+.tracks .y{font-family:var(--latin);font-size:14px;color:rgba(201,166,107,.75)}
+.media-note{margin-top:24px;padding-top:20px;border-top:1px solid rgba(242,236,221,.1);font-size:12.5px;color:rgba(242,236,221,.5);line-height:1.9}
+.media-note a{color:var(--gold-lt);border-bottom:1px solid rgba(201,166,107,.4);padding-bottom:1px}
+.media-note a:hover{color:#fff;border-color:#fff}
+
+/* ───────── 04 아카이브 */
+.archive{background:#070b17;padding:92px 0 100px;position:relative}
+.media::before,.archive::before,.people::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;z-index:2;
+  background:linear-gradient(90deg,rgba(242,236,221,0) 0%,rgba(242,236,221,.1) 22%,rgba(242,236,221,.14) 50%,rgba(242,236,221,.1) 78%,rgba(242,236,221,0) 100%)}
+.rail{position:relative;margin:6px 0 12px;height:30px;display:flex;align-items:center}
+.rail .bar{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(242,236,221,.16)}
+.rail .ticks{position:relative;display:flex;justify-content:space-between;width:100%}
+.rail i{display:block;width:1px;height:9px;background:rgba(242,236,221,.38)}
+.rail i.now{height:17px;background:var(--gold);box-shadow:0 0 12px rgba(201,166,107,.85)}
+.rail-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:rgba(242,236,221,.4);margin-bottom:40px}
+.posters{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.pc{display:block;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.pc .ph{border:1px solid rgba(242,236,221,.18);overflow:hidden;background:#ded4be;padding:9px;box-shadow:0 34px 60px -44px #000;transition:border-color .45s,box-shadow .45s}
+.pc .ph img{width:100%;aspect-ratio:3/4.15;object-fit:contain;background:#ded4be;transition:transform .9s cubic-bezier(.22,.61,.36,1),filter .6s;filter:saturate(.97)}
+.pc:hover{transform:translateY(-7px)}
+.pc:hover .ph{border-color:rgba(201,166,107,.55);box-shadow:0 40px 70px -40px rgba(0,0,0,.9)}
+.pc:hover .ph img{transform:scale(1.035);filter:saturate(1.04)}
+.pc .cap{padding-top:15px}
+.pc .cap .yr{font-family:var(--latin);font-size:25px;line-height:1;color:#f2ecdd;letter-spacing:.02em}
+.pc .cap .rn{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--gold);margin-left:9px}
+.pc .cap .ti{font-family:var(--serif);font-size:14px;line-height:1.55;margin-top:8px;color:rgba(242,236,221,.9)}
+.pc .cap .mt{font-family:var(--sans);font-size:11px;line-height:1.7;margin-top:5px;color:rgba(242,236,221,.42)}
+.arch-note{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:42px;padding-top:22px;border-top:1px solid rgba(242,236,221,.1);
+  font-size:12.5px;color:rgba(242,236,221,.48)}
+.arch-note a{color:var(--gold-lt);border-bottom:1px solid rgba(201,166,107,.35)}
+
+/* ───────── 05 단원 */
+.people{padding:0 0 112px;background:linear-gradient(180deg,#080c19 0%,#070b17 100%);position:relative}
+.people-band{position:relative;height:min(46vw,510px);min-height:330px;overflow:hidden;display:flex;align-items:flex-end}
+.people-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:brightness(1.2) saturate(1.04)}
+.people-band::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#080c19 0%,rgba(8,12,25,.22) 9%,rgba(8,12,25,0) 22%,rgba(7,11,23,.12) 46%,rgba(7,11,23,.62) 68%,rgba(7,11,23,.93) 84%,#070b17 100%),
+             linear-gradient(90deg,rgba(7,11,23,.86) 0%,rgba(7,11,23,.5) 24%,rgba(7,11,23,.06) 52%,rgba(7,11,23,.3) 100%)}
+.people-band .wrap{position:relative;z-index:2;padding-bottom:38px;width:100%}
+.people-band h2{margin-top:16px;color:#f4eee0}
+.people-band .lead{margin-top:16px;max-width:40em}
+.credits{margin-top:8px;border-top:1px solid rgba(242,236,221,.14)}
+.cr{display:grid;grid-template-columns:54px minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,1.9fr);gap:26px;align-items:baseline;
+  padding:25px 0;border-bottom:1px solid rgba(242,236,221,.1);transition:.4s}
+.cr:hover{background:linear-gradient(90deg,rgba(201,166,107,.07),transparent 60%)}
+.cr .idx{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:rgba(201,166,107,.6)}
+.cr .nm{font-family:var(--serif);font-size:23px;color:#f4efe2;letter-spacing:-.01em}
+.cr .nm small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,221,.34);margin-top:6px}
+.cr .inst{font-size:12px;letter-spacing:.03em;color:var(--gold-lt);line-height:1.9}
+.cr .ds{font-size:13.5px;line-height:1.9;color:rgba(242,236,221,.6)}
+.parts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:30px}
+.parts span{border:1px solid rgba(201,166,107,.34);padding:7px 14px;font-size:11.5px;letter-spacing:.04em;color:rgba(242,236,221,.72)}
+.parts span.note{border:0;color:rgba(242,236,221,.4);font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;padding-left:10px}
+
+/* ───────── 하단 */
+footer{background:#04060d;border-top:1px solid rgba(242,236,221,.12);padding:76px 0 40px}
+.foot{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr) minmax(0,.85fr);gap:52px}
+.foot .lg{width:150px;color:#f6f0e2;margin-bottom:22px}
+.foot h4{margin:0 0 16px;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(201,166,107,.8)}
+.foot p{font-size:13.5px;line-height:2;color:rgba(242,236,221,.5);max-width:30em}
+.foot a{display:block;font-size:13.5px;color:rgba(242,236,221,.72);padding:6px 0;transition:.25s}
+.foot a:hover{color:#fff}
+.foot small{display:block;font-size:11.5px;line-height:1.75;color:rgba(242,236,221,.36);margin-top:8px}
+.credit{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-top:56px;padding-top:22px;border-top:1px solid rgba(242,236,221,.1);
+  font-size:11px;line-height:1.9;color:rgba(242,236,221,.42)}
+
+/* ───────── 움직임 */
+[data-rv]{opacity:0;transform:translateY(20px);transition:opacity .95s cubic-bezier(.22,.61,.36,1),transform .95s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
+[data-rv].in{opacity:1;transform:none}
+.hero-copy > *{opacity:0;animation:rise 1.05s cubic-bezier(.22,.61,.36,1) forwards}
+.hero-copy > *:nth-child(1){animation-delay:.12s}
+.hero-copy > *:nth-child(2){animation-delay:.22s}
+.hero-copy > *:nth-child(3){animation-delay:.32s}
+.hero-copy > *:nth-child(4){animation-delay:.42s}
+.hero-copy > *:nth-child(5){animation-delay:.54s}
+.hero-copy > *:nth-child(6){animation-delay:.64s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  [data-rv],.hero-copy > *{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* ───────── 반응형 */
+@media (max-width:1120px){
+  .wrap{padding:0 40px}
+  .top{padding:20px 40px}
+  .top.on{padding:14px 40px}
+  .top nav{gap:20px}
+  .hero{min-height:0;padding-top:0;display:block;background:#05080f}
+  .hero-bg{position:relative;inset:auto;z-index:0;aspect-ratio:16/9;overflow:hidden}
+  .hero-bg img{position:static;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:none;transform:none}
+  .hero-veil{position:absolute;top:0;left:0;right:0;bottom:auto;height:auto;aspect-ratio:16/9;z-index:1;
+    background:linear-gradient(180deg,rgba(5,8,15,.6) 0%,rgba(5,8,15,.04) 24%,rgba(5,8,15,.3) 60%,rgba(5,8,15,.92) 92%,#05080f 100%)}
+  .dawn{display:none}
+  .hero-in{position:relative;z-index:3;margin-top:-26px;padding-bottom:30px;display:block}
+  .hero-copy{max-width:36em}
+  .seal{display:none}
+  .m-bill{display:block;margin-top:18px;padding-top:12px;border-top:1px solid rgba(201,166,107,.34);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;line-height:2;color:rgba(242,236,221,.66)}
+  .hero h1{font-size:clamp(32px,5.2vw,48px);line-height:1.26}
+  .hero .latin{font-size:clamp(17px,2vw,21px)}
+  .hero-sub{font-size:14.5px;line-height:1.8;margin-top:16px;max-width:32em}
+  .bill{margin-top:22px;padding-top:12px;max-width:none}
+  .bill > div{padding:5px 0;margin:0;border-right:0;justify-content:flex-start}
+  .bill dd{font-size:13px}
+  .acts{gap:18px;margin-top:26px}
+  .btn{padding:13px 20px;font-size:12.5px}
+  .about-in{grid-template-columns:1fr;gap:38px}
+  .about-fig{order:-1}
+  .media-grid{grid-template-columns:1fr;gap:40px}
+  .prog-head{grid-template-columns:1fr;gap:30px}
+  .posters{grid-template-columns:repeat(3,1fr);row-gap:34px}
+  .cr{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);row-gap:6px}
+  .cr .ds{grid-column:2 / -1}
+}
+@media (max-width:900px){
+  .prog-head{grid-template-columns:1fr;gap:26px}
+  .prog-body{grid-template-columns:1fr;margin-top:32px}
+  .part{padding:0}
+  .part + .part{border-left:0;border-top:1px solid var(--slate-hair);margin-top:32px;padding-top:32px}
+  .perf{grid-template-columns:1fr;gap:8px;margin-top:32px}
+  .media-grid{grid-template-columns:1fr;gap:36px}
+  .sec-head{grid-template-columns:1fr;gap:14px}
+  .sec-head .aside{display:none}
+  .cr{grid-template-columns:44px minmax(0,1fr) minmax(0,1.2fr);row-gap:6px}
+  .cr .ds{grid-column:2 / -1}
+}
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .wrap{padding:0 22px}
+  .top{padding:14px 20px;gap:16px}
+  .top.on{padding:11px 20px}
+  .brand{width:112px}
+  .top nav{display:none}
+  .top .cta{font-size:11px;padding:9px 14px;margin-left:auto}
+  .bill{margin-top:22px;padding-top:12px;max-width:none}
+  .bill > div{padding:5px 0;margin:0;border-right:0;justify-content:flex-start}
+  .bill dd{font-size:13px}
+  .acts{gap:18px;margin-top:26px}
+  .btn{padding:13px 20px;font-size:12.5px}
+  .billstrip .wrap{grid-template-columns:1fr;gap:0;padding-top:6px;padding-bottom:6px}
+  .billstrip .it{padding:12px 0;border-left:0;border-top:1px solid rgba(242,236,221,.12)}
+  .billstrip .it:first-child{border-top:0}
+  .sec{padding:64px 0}
+  .sec-head{grid-template-columns:1fr;gap:14px;padding-bottom:22px;margin-bottom:30px}
+  .sec-head .aside{display:none}
+  .about{padding:60px 0 64px}
+  .about .lead{font-size:15px}
+  .facts{grid-template-columns:1fr;gap:0;margin-top:26px;padding-top:4px}
+  .about-fig img{aspect-ratio:5/4}
+  .prog{padding:64px 0 70px}
+  .prog-body{grid-template-columns:1fr;margin-top:30px}
+  .part{padding:0}
+  .part + .part{border-left:0;border-top:1px solid var(--slate-hair);margin-top:30px;padding-top:30px}
+  .part h3{font-size:21px}
+  .mvt li{font-size:13.5px;gap:8px}
+  .mvt .c{font-size:12px}
+  .perf{grid-template-columns:1fr;gap:8px;margin-top:32px}
+  .film figcaption{flex-direction:column;gap:4px}
+  .posters{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;scroll-padding-right:22px;padding-bottom:12px;margin:0 -22px;padding-left:22px;padding-right:22px;align-items:flex-start}
+  .pc{flex:0 0 72%;scroll-snap-align:start}
+  .pc .ph{padding:6px}
+  .pc .ph img{aspect-ratio:3/4.15;height:auto;width:100%;object-fit:contain}
+  .pc .cap .yr{font-size:21px}
+  .archive{padding:64px 0 70px}
+  .rail-lbl{margin-bottom:26px}
+  .people{padding-bottom:70px}
+  .people-band{height:auto;min-height:0;display:block;align-items:initial}
+  .people-band img{position:static;width:100%;height:auto;object-fit:initial;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 44px),transparent 100%);
+            mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 44px),transparent 100%)}
+  .people-band::after{display:none}
+  .people-band .wrap{padding:26px 22px 4px;background:#070b17}
+  .people-band h2{font-size:27px}
+  .people-band .lead{font-size:14px;margin-top:12px;max-width:100%}
+  .cr{grid-template-columns:34px 1fr;gap:8px 14px;padding:20px 0}
+  .cr .nm{grid-column:2;font-size:20px}
+  .cr .inst{grid-column:2;font-size:11.5px}
+  .cr .ds{grid-column:2;font-size:12.5px}
+  .foot{grid-template-columns:1fr;gap:34px}
+  footer{padding:56px 0 32px}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="아니마토 만돌린 앙상블"><svg xmlns="http://www.w3.org/2000/svg" viewBox="251 123 657 440" role="img" aria-label="animato mandolin ensemble"> <title>animato mandolin ensemble</title> <path fill="currentColor" fill-rule="evenodd" d="M848.3 486.0L839.0 497.0L836.0 504.0L834.0 514.0L835.0 531.7L841.0 544.3L850.3 552.7L863.0 557.7L883.7 557.7L898.7 553.7L895.7 541.0L882.3 545.0L866.3 544.0L861.3 542.0L854.7 536.3L850.7 526.3L851.3 522.7L902.7 522.7L902.7 507.0L900.7 499.0L895.7 490.3L887.7 483.0L876.7 479.0L860.0 480.0ZM850.7 509.3L855.7 497.3L861.3 492.7L867.3 490.7L872.3 490.7L879.3 493.7L883.0 497.3L886.0 504.3L885.3 511.0L851.3 511.0ZM576.0 481.0L577.0 556.7L593.7 556.7L593.7 507.3L596.7 500.3L602.3 494.7L609.3 492.7L616.3 494.7L620.0 498.3L623.0 505.3L623.0 556.7L640.7 556.7L640.7 505.3L643.7 499.3L647.3 495.7L655.3 492.7L664.3 495.7L668.0 500.3L670.0 506.3L670.0 556.7L687.7 556.7L687.7 508.0L686.7 507.3L686.7 500.0L681.7 488.3L676.3 483.0L665.7 479.0L654.0 480.0L643.3 486.0L637.3 493.0L629.3 483.0L619.7 479.0L612.0 479.0L604.0 481.0L599.3 484.0L592.3 492.0L590.7 481.0ZM505.3 486.0L500.0 491.3L495.0 499.0L491.0 515.0L491.0 524.7L493.0 534.7L499.0 545.3L509.0 553.7L521.0 557.7L540.7 557.7L555.7 553.7L552.7 541.0L539.3 545.0L528.3 545.0L520.3 543.0L512.7 537.3L508.7 530.3L507.7 525.3L509.3 522.7L559.7 522.7L559.7 506.0L553.7 491.3L543.3 482.0L533.7 479.0L517.0 480.0ZM507.7 509.3L511.7 499.3L518.3 492.7L524.3 490.7L529.3 490.7L536.3 493.7L542.0 500.3L544.0 509.3L542.3 511.0L509.3 511.0ZM471.7 481.0L461.7 479.0L447.0 480.0L438.3 484.0L431.0 492.0L429.0 496.0L429.0 507.7L432.0 513.3L441.0 520.7L452.3 524.7L459.3 528.7L462.0 532.3L462.0 539.3L459.3 543.0L455.3 545.0L442.3 545.0L430.0 540.0L429.0 546.3L427.0 550.0L427.0 552.3L430.0 554.7L440.0 557.7L458.7 557.7L467.3 554.7L476.7 545.7L478.7 541.7L478.7 535.3L479.7 534.7L476.7 523.3L470.3 517.0L450.3 508.0L445.7 503.3L445.7 497.3L452.3 491.7L462.3 491.7L472.7 495.7L475.7 483.0ZM399.3 484.0L391.7 480.0L379.0 479.0L368.0 483.0L358.3 491.0L357.7 481.0L342.0 481.0L342.0 491.7L343.0 492.3L343.0 556.7L359.7 556.7L359.7 511.3L360.7 510.7L360.7 505.3L362.7 501.3L368.3 495.7L376.3 492.7L386.3 495.7L392.0 504.3L392.0 509.7L393.0 510.3L393.0 556.7L409.7 556.7L409.7 502.0L406.7 493.0ZM274.3 484.0L264.0 494.3L258.0 509.0L258.0 529.7L263.0 542.3L273.3 552.7L287.0 557.7L307.7 557.7L321.7 553.7L319.7 541.0L305.3 545.0L289.3 544.0L283.3 541.0L276.7 534.3L274.7 529.3L275.3 522.7L325.7 522.7L325.7 505.0L322.7 496.0L316.7 487.0L311.3 483.0L299.7 479.0L288.0 479.0L280.0 481.0ZM274.7 506.3L277.7 499.3L283.3 493.7L290.3 490.7L295.3 490.7L301.3 492.7L307.0 498.3L309.0 502.3L310.0 510.3L275.3 511.0ZM800.0 446.0L800.0 556.7L816.7 556.7L816.7 446.0ZM709.0 446.0L709.0 544.3L708.0 545.0L708.0 556.7L722.7 556.7L724.3 545.7L732.3 553.7L741.0 557.7L759.7 556.7L767.3 552.7L775.7 544.3L779.7 537.7L782.7 526.7L782.7 508.0L779.7 498.0L775.7 491.3L768.3 484.0L760.7 480.0L755.7 479.0L747.0 479.0L739.0 481.0L732.3 485.0L726.3 491.0L725.7 446.0ZM741.3 492.7L749.3 492.7L754.3 494.7L761.0 501.3L765.0 511.3L765.0 525.3L763.0 532.3L757.3 540.0L750.3 544.0L739.3 544.0L735.3 542.0L728.7 535.3L726.7 531.3L726.7 526.0L725.7 525.3L726.7 506.3L733.3 496.7ZM780.0 339.0L780.0 414.7L796.7 414.7L796.7 339.0ZM874.3 341.0L863.7 337.0L851.0 338.0L841.3 343.0L835.3 350.0L833.7 345.3L833.7 339.0L818.0 339.0L819.0 341.3L819.0 414.7L836.7 414.7L836.7 364.3L839.7 358.3L844.3 353.7L853.3 350.7L862.3 353.7L866.0 357.3L869.0 365.3L869.0 414.7L886.7 414.7L886.7 365.0L885.7 364.3L885.7 358.0L882.7 350.3ZM672.0 339.0L661.3 345.0L655.0 351.3L651.0 358.0L648.0 368.0L648.0 385.7L650.0 393.7L656.0 403.3L664.3 410.7L670.0 413.7L677.0 415.7L693.7 415.7L700.7 413.7L709.3 408.7L716.7 401.3L721.7 391.7L723.7 382.7L723.7 370.0L720.7 358.0L716.7 351.3L709.3 344.0L700.7 339.0L690.7 337.0L682.0 337.0ZM682.3 349.7L689.3 349.7L697.3 353.7L701.0 358.3L705.0 367.3L705.0 385.3L703.0 391.3L697.3 399.0L690.3 403.0L680.3 403.0L676.3 401.0L669.7 394.3L665.7 384.3L665.7 369.3L667.7 362.3L675.3 352.7ZM531.3 343.0L522.7 338.0L510.0 337.0L500.3 340.0L493.3 345.0L489.3 350.0L487.7 339.0L473.0 339.0L473.0 414.7L490.7 414.7L490.7 366.3L491.7 362.3L497.3 354.7L502.3 351.7L507.3 350.7L515.3 352.7L520.0 357.3L523.0 364.3L523.0 414.7L540.7 414.7L540.7 362.0L538.7 354.0ZM395.0 343.0L398.0 354.7L411.3 349.7L424.3 349.7L428.3 351.7L433.0 356.3L435.0 363.3L433.3 366.0L420.0 366.0L403.3 371.0L394.0 378.3L390.0 386.0L389.0 395.7L391.0 403.7L395.0 409.3L406.0 415.7L419.7 415.7L427.7 412.7L435.3 406.7L437.0 408.3L437.0 414.7L452.7 414.7L451.7 360.0L449.7 353.0L445.7 346.3L435.7 339.0L426.7 337.0L409.0 338.0ZM434.3 376.7L435.0 391.3L429.3 400.0L424.3 403.0L417.3 404.0L411.3 402.0L408.7 399.3L406.7 395.3L406.7 389.3L408.7 384.3L411.3 381.7L420.3 377.7ZM262.0 339.0L263.0 414.7L279.7 414.7L279.7 365.3L282.7 358.3L288.3 352.7L295.3 350.7L302.3 352.7L307.0 357.3L309.0 362.3L309.0 414.7L326.7 414.7L326.7 363.3L329.7 357.3L333.3 353.7L341.3 350.7L350.3 353.7L353.0 356.3L356.0 364.3L356.0 414.7L373.7 414.7L373.7 365.0L372.7 364.3L372.7 358.0L367.7 346.3L362.3 341.0L351.7 337.0L340.0 338.0L329.3 344.0L323.3 351.0L315.3 341.0L305.7 337.0L298.0 337.0L288.3 340.0L278.3 350.0L276.7 339.0ZM784.0 306.0L779.0 310.3L778.0 313.0L779.0 321.3L784.0 325.7L792.7 325.7L798.7 319.7L798.7 312.0L792.7 306.0ZM741.0 304.0L741.0 414.7L757.7 414.7L757.7 304.0ZM630.7 304.0L613.0 304.0L612.3 347.0L609.3 343.0L600.7 338.0L595.7 337.0L582.0 338.0L572.3 343.0L565.0 350.3L560.0 359.0L557.0 373.0L557.0 382.7L560.0 395.7L566.0 405.3L570.3 409.7L579.0 414.7L583.0 415.7L600.7 414.7L606.3 411.7L614.3 403.7L616.0 406.3L616.0 414.7L631.7 414.7L630.7 410.3ZM591.3 350.7L599.3 350.7L604.3 352.7L611.0 359.3L613.0 363.3L613.0 388.3L612.0 391.3L605.3 399.0L599.3 402.0L590.3 402.0L585.3 400.0L578.7 393.3L574.7 380.3L575.7 367.3L578.7 360.3L584.3 353.7ZM464.0 188.0L463.0 199.3L461.0 205.0L460.0 216.3L458.0 222.0L458.0 227.3L457.0 228.0L457.0 233.3L455.0 239.0L450.0 270.7L480.7 270.7L486.7 233.3L488.7 227.7L488.7 222.3L489.7 221.7L489.7 216.3L491.7 210.7L492.7 199.3L494.7 193.7L494.7 188.0ZM839.0 187.0L831.0 189.0L821.3 194.0L814.0 200.3L806.0 213.0L802.0 228.0L802.0 246.7L806.0 257.3L811.3 263.7L817.0 267.7L830.0 271.7L850.7 271.7L866.3 266.7L874.7 260.7L880.7 252.3L884.7 244.7L887.7 234.7L888.7 214.0L886.7 206.0L883.7 200.3L871.7 190.0L861.7 187.0ZM852.3 205.7L857.0 209.3L858.0 212.3L858.0 226.3L856.0 236.3L850.0 248.3L845.3 252.0L840.3 253.0L837.3 252.0L832.7 246.3L832.7 230.3L834.7 221.3L838.7 212.3L844.3 206.7ZM665.3 193.0L657.0 201.3L652.0 209.0L647.0 224.0L646.0 252.7L652.0 265.3L663.0 271.7L677.7 271.7L689.3 265.7L694.3 259.7L696.0 261.3L697.0 270.7L720.7 270.7L725.7 239.3L727.7 233.7L727.7 228.3L728.7 227.7L728.7 222.3L730.7 216.7L732.7 199.3L734.7 193.7L734.7 188.0L713.3 188.0L706.3 193.0L695.7 187.0L679.0 187.0L672.0 189.0ZM697.3 207.7L701.0 210.3L698.0 222.0L697.0 232.3L690.0 246.3L685.3 251.0L681.3 252.0L677.7 249.3L676.7 246.3L676.7 232.3L679.7 219.3L686.3 208.7L691.3 206.7ZM514.0 188.0L499.0 270.7L529.7 270.7L536.7 230.3L545.7 214.3L551.3 209.7L555.3 209.7L557.0 211.3L557.0 218.3L555.0 224.0L554.0 235.3L552.0 241.0L551.0 252.3L547.0 270.7L577.3 270.7L578.7 269.3L584.7 230.3L591.7 217.3L599.3 209.7L603.3 209.7L605.0 211.3L605.0 218.3L604.0 219.0L604.0 224.3L602.0 230.0L601.0 241.3L595.0 270.7L625.3 270.7L626.7 269.3L627.7 258.3L629.7 252.7L630.7 241.3L636.7 211.7L635.7 197.0L629.3 189.0L624.7 187.0L609.0 187.0L598.3 192.0L589.3 202.0L587.7 200.3L587.7 197.0L585.7 193.3L579.7 188.0L561.0 187.0L550.3 192.0L542.0 200.3L538.3 206.0L535.7 188.0ZM440.7 194.3L435.3 189.0L430.7 187.0L415.0 187.0L402.3 193.0L390.3 205.0L387.7 188.0L366.0 188.0L361.0 213.0L361.0 218.3L360.0 219.0L360.0 224.3L358.0 230.0L357.0 241.3L355.0 247.0L352.0 270.7L381.3 270.7L382.7 269.3L388.7 230.3L396.7 217.3L405.3 209.7L409.3 209.7L411.0 211.3L411.0 219.3L403.0 259.0L402.0 270.7L431.3 270.7L433.7 264.7L434.7 253.3L436.7 247.7L437.7 236.3L442.7 212.7L442.7 200.0ZM275.3 194.0L265.0 206.3L259.0 221.0L258.0 231.3L257.0 232.0L257.0 250.7L261.0 262.3L271.0 270.7L288.7 271.7L299.3 266.7L306.3 259.7L308.0 270.7L331.3 270.7L332.7 269.3L333.7 258.3L335.7 252.7L337.7 235.3L339.7 229.7L340.7 218.3L342.7 212.7L342.7 207.3L346.7 188.0L325.0 188.0L317.3 193.0L312.7 189.0L306.7 187.0L290.0 187.0L281.3 190.0ZM308.3 207.7L312.0 210.3L310.0 218.0L308.0 233.3L302.0 245.3L296.3 251.0L293.3 252.0L288.7 248.3L287.7 245.3L287.7 235.3L290.7 220.3L294.7 212.3L299.3 207.7L302.3 206.7ZM791.7 163.0L765.3 169.0L762.0 173.0L758.0 186.3L756.3 188.0L744.0 188.0L741.0 205.7L752.3 205.7L754.0 207.3L747.0 242.0L746.0 255.7L749.0 264.3L758.0 270.7L780.7 271.7L790.3 269.7L792.7 267.3L795.7 249.0L782.3 251.0L779.3 250.0L777.7 247.3L783.7 207.3L785.3 205.7L799.7 205.7L800.7 199.3L804.7 188.0L787.7 187.3Z"/> <path fill="#ef3c8b" d="M480.0 129.0L475.0 140.3L472.3 143.0L457.0 146.0L457.0 147.3L468.0 159.3L467.0 168.3L466.0 169.0L466.0 175.7L479.3 168.7L483.3 168.7L495.7 175.7L496.7 171.0L494.7 165.3L494.7 158.3L505.7 147.3L505.7 146.0L491.3 144.0L486.7 139.3L482.7 130.3Z"/> </svg></a>
+  <nav>
+    <a href="#about">앙상블</a>
+    <a href="#programme">프로그램</a>
+    <a href="#media">영상</a>
+    <a href="#archive">아카이브</a>
+    <a href="#members">단원</a>
+  </nav>
+  <a class="cta" href="https://cafe.naver.com/animatomandolin" target="_blank" rel="noopener">공지 및 소식</a>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="assets/stage-five.jpg" alt="2026년 3월 14일 제11회 정기연주회 무대에 앉은 다섯 단원">
+  </div>
+  <div class="hero-veil"></div>
+  <div class="dawn"></div>
+
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>아니마토<br>만돌린 앙상블</h1>
+      <p class="latin">Animato Mandolin Ensemble</p>
+      <p class="hero-sub">2009년 창단. 바로크 현악 실내악을 만돌린으로 옮겨 연주하는 실내악단입니다.</p>
+      <div class="acts">
+        <a class="btn" href="https://www.youtube.com/watch?v=5efdDuszGXs" target="_blank" rel="noopener">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 5-10 5z"/></svg>대표 연주 보기
+        </a>
+        <a class="tlink" href="#archive">정기연주회 아카이브</a>
+      </div>
+      <p class="m-bill">2026. 03. 14 (토) 오후 5시<br>TLi Art Center · 제11회 정기연주회</p>
+    </div>
+    <div class="seal">
+      <div class="seal-top"><span class="num">XI</span><span class="seal-k">제11회<br>정기연주회</span></div>
+      <div class="seal-rule"></div>
+      <dl class="seal-dl">
+        <div><dt>일시</dt><dd>2026. 03. 14 (토) 오후 5시</dd></div>
+        <div><dt>장소</dt><dd>TLi Art Center</dd></div>
+        <div><dt>연주</dt><dd>만돌린 4중주 · 5중주</dd></div>
+      </dl>
+      <p class="seal-foot">지난 정기연주회 실황 · 다음 정기연주회 2027 예정</p>
+    </div>
+  </div>
+
+  <div class="billstrip">
+    <div class="wrap">
+      <div class="it"><small>제1부 · 4중주</small><span>보로딘 현악4중주 2번</span></div>
+      <div class="it"><small>제2부 · 5중주</small><span>보케리니 · 로드리고 · 미겔</span></div>
+      <div class="it"><small>앙코르</small><span>The Easy Winners · 기억해 줘</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-in">
+    <div class="about-copy">
+      <span class="lbl">01 / Ensemble</span>
+      <h2>만돌린으로 옮겨 연주하는<br>실내악</h2>
+      <p class="lead">아니마토 만돌린 앙상블은 2009년 7월, 숭실대학교 만돌린 오케스트라에서 만난 동문 네 명이 만돌린 4중주로 출발한 실내악단입니다. 이름은 이탈리아어 음악용어 아니마토(animato)에서 가져왔습니다. ‘생기 있게, 발랄하게’라는 뜻입니다.</p>
+      <p class="lead">바로크와 고전 시대의 현악 실내악을 만돌린 편성으로 옮겨 연주하고, 칼라체·무니에·아마데이로 이어지는 만돌린 오리지널 레퍼토리를 함께 공부합니다. 제1만돌린·제2만돌린·만돌라·만돌론첼로의 4중주에 클래식기타를 더한 5중주로도 무대에 오릅니다.</p>
+      <dl class="facts">
+        <div><dt>창단</dt><dd>2009. 07</dd></div>
+        <div><dt>편성</dt><dd>만돌린 4중주 · 클래식기타 5중주</dd></div>
+        <div><dt>정기연주회</dt><dd>2015년 제1회부터 2026년 제11회까지</dd></div>
+        <div><dt>무대</dt><dd>성남아트센터 앙상블씨어터 · TLi Art Center</dd></div>
+      </dl>
+    </div>
+    <figure class="about-fig">
+      <div class="ph"><img src="assets/quartet-stage.jpg" alt="제11회 정기연주회에서 만돌린 4중주로 연주하는 네 단원"></div>
+      <figcaption>2026. 03. 14 제11회 정기연주회 · 만돌린 4중주</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="prog" id="programme">
+  <div class="wrap">
+    <div class="prog-head">
+      <div>
+        <span class="lbl">02 / Programme</span>
+        <h2>제11회 정기연주회</h2>
+        <p class="prog-meta">2026. 03. 14 (토) 오후 5시 · TLi Art Center</p>
+      </div>
+      <dl class="prog-note">
+        <dt>프로그램 안내</dt>
+        <p>제1부는 만돌린 4중주로 보로딘의 현악4중주 2번을 전 악장 연주하고, 제2부는 클래식기타가 더해진 5중주로 보케리니·로드리고·미겔의 작품을 이어 붙였습니다.</p>
+        <p>파트는 곡에 따라 순환 편성됩니다. 아래 연주자는 제11회 정기연주회의 편성입니다.</p>
+      </dl>
+    </div>
+
+    <div class="prog-body">
+      <div class="part">
+        <div class="roman">I</div>
+        <h3>보로딘, 현악4중주 2번</h3>
+        <p class="sub">만돌린 4중주 · 제1부</p>
+        <ul class="mvt">
+          <li><span class="n">I</span><span class="t">알레그로 모데라토</span><span class="dots"></span><span class="c">Allegro moderato</span></li>
+          <li><span class="n">II</span><span class="t">스케르초</span><span class="dots"></span><span class="c">Scherzo</span></li>
+          <li><span class="n">III</span><span class="t">녹턴</span><span class="dots"></span><span class="c">Notturno</span></li>
+          <li><span class="n">IV</span><span class="t">피날레</span><span class="dots"></span><span class="c">Finale</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <div class="roman">II</div>
+        <h3>클래식기타가 더해진 5중주</h3>
+        <p class="sub">만돌린 5중주 · 제2부</p>
+        <ul class="mvt">
+          <li><span class="n">·</span><span class="t">마드리드 거리의 밤 음악</span><span class="dots"></span><span class="c">Boccherini</span></li>
+          <li><span class="n">·</span><span class="t">카나리오</span><span class="dots"></span><span class="c">Rodrigo</span></li>
+          <li><span class="n">·</span><span class="t">시리우스로의 귀환</span><span class="dots"></span><span class="c">A. C. Miguel</span></li>
+          <li class="enc"><span class="n">앙코르</span><span class="t">The Easy Winners</span><span class="dots"></span><span class="c">Joplin, arr. Hirai</span></li>
+          <li><span class="n"></span><span class="t">기억해 줘</span><span class="dots"></span><span class="c">Coco OST, arr. Hirai</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <dl class="perf">
+      <dt>연주</dt>
+      <dd><span class="prow"><b>제1부</b> <span class="who">제1만돌린 김아름</span><span class="sep">·</span><span class="who">제2만돌린 전혜정</span><span class="sep">·</span><span class="who">만돌라 이기욱</span><span class="sep">·</span><span class="who">만돌론첼로 박민순</span></span>
+      <span class="prow"><b>제2부</b> <span class="who">제1만돌린 박민순</span><span class="sep">·</span><span class="who">제2만돌린 김아름</span><span class="sep">·</span><span class="who">만돌라 이기욱</span><span class="sep">·</span><span class="who">만돌론첼로 전혜정</span><span class="sep">·</span><span class="who">클래식기타 안지용</span></span></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="sec media" id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="lbl">03 / Media</span>
+        <h2>연주 영상 및 음원</h2>
+        <p class="lead">정기연주회 실황을 곡 단위로 편집해 유튜브 채널과 사운드클라우드에 공개하고 있습니다. 대표 연주는 보로딘 현악4중주 2번 3악장 녹턴입니다.</p>
+      </div>
+      <span class="aside">YouTube @animatomandolin<br>SoundCloud · 2026 실황 발췌</span>
+    </div>
+
+    <div class="media-grid">
+      <figure class="film" style="margin:0">
+        <a href="https://www.youtube.com/watch?v=5efdDuszGXs" target="_blank" rel="noopener" aria-label="보로딘 현악4중주 2번 3악장 녹턴 연주 영상 (유튜브)">
+          <div class="th">
+            <img src="assets/film-still.jpg" alt="제11회 정기연주회에서 만돌라를 연주하는 단원">
+            <div class="tri" aria-hidden="true"></div>
+          </div>
+        </a>
+        <figcaption>
+          <span class="t">보로딘 · 현악4중주 2번 3악장, 녹턴</span>
+          <span class="m">2026 실황 · YouTube</span>
+        </figcaption>
+      </figure>
+
+      <div>
+        <ul class="tracks">
+          <li><a href="https://www.youtube.com/watch?v=5efdDuszGXs" target="_blank" rel="noopener">
+            <span class="n">01</span><span class="t">보로딘 · 녹턴<small>현악4중주 2번 3악장</small></span><span class="y">2026</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=cNEgLQg4msI" target="_blank" rel="noopener">
+            <span class="n">02</span><span class="t">보로딘 · 1악장<small>현악4중주 2번</small></span><span class="y">2026</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=0SNI-qkH2_Y" target="_blank" rel="noopener">
+            <span class="n">03</span><span class="t">모차르트 · K.157<small>현악4중주 4번</small></span><span class="y">2025</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=LM3xifxbUVk" target="_blank" rel="noopener">
+            <span class="n">04</span><span class="t">비발디 · 라 폴리아<small>RV 63</small></span><span class="y">2024</span></a></li>
+        </ul>
+        <p class="media-note"><a href="https://soundcloud.com/pineful/sets/2026-03-14-2026-excerpts" target="_blank" rel="noopener">2026 실황 발췌 5트랙</a>을 사운드클라우드에 게시했습니다. 보로딘, 보케리니, 카나리오, 시리우스로의 귀환, The Easy Winners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="archive" id="archive">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="lbl">04 / Archive</span>
+        <h2>정기연주회 아카이브</h2>
+        <p class="lead">2015년 제1회부터 2026년 제11회까지, 남아 있는 정기연주회 포스터를 모았습니다. 회차별 장소와 선곡을 함께 정리했습니다.</p>
+      </div>
+      <span class="aside">2015–2026<br>11 Concerts</span>
+    </div>
+
+    <div class="rail" aria-hidden="true">
+      <span class="bar"></span>
+      <span class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="now"></i></span>
+    </div>
+    <div class="rail-lbl"><span>2015 · 제1회</span><span>2026 · 제11회</span></div>
+
+    <div class="posters">
+      <a class="pc" href="https://www.youtube.com/@animatomandolin" target="_blank" rel="noopener" aria-label="2015년 제1회 정기연주회 포스터, 유튜브 채널로 이동">
+        <div class="ph"><img src="assets/poster-2015.jpg" alt="2015년 제1회 정기연주회 ‘만돌린 콰르텟의 밤’ 포스터"></div>
+        <div class="cap"><span class="yr">2015</span><span class="rn">제1회</span>
+          <div class="ti">만돌린 콰르텟의 밤</div>
+          <div class="mt">성남아트센터 앙상블씨어터<br>텔레만 · 모차르트 · 맥린 · 드보르작</div></div>
+      </a>
+      <a class="pc" href="https://www.youtube.com/@animatomandolin" target="_blank" rel="noopener" aria-label="2016년 제2회 정기연주회 포스터, 유튜브 채널로 이동">
+        <div class="ph"><img src="assets/poster-2016.jpg" alt="2016년 제2회 정기연주회 ‘Animato meets Guitar’ 포스터"></div>
+        <div class="cap"><span class="yr">2016</span><span class="rn">제2회</span>
+          <div class="ti">Animato meets Guitar</div>
+          <div class="mt">성남아트센터 앙상블씨어터<br>하이든 황제 · 보케리니 기타5중주</div></div>
+      </a>
+      <a class="pc" href="https://www.youtube.com/playlist?list=PL7YeSU26INjdCE87tK0apu_gRJt4tC_MD" target="_blank" rel="noopener" aria-label="2024년 제9회 정기연주회 포스터, 유튜브 재생목록으로 이동">
+        <div class="ph"><img src="assets/poster-2024.jpg" alt="2024년 제9회 정기연주회 포스터"></div>
+        <div class="cap"><span class="yr">2024</span><span class="rn">제9회</span>
+          <div class="ti">제9회 정기연주회</div>
+          <div class="mt">티엘아이 아트센터<br>비발디 · 바흐 · 칼라체 · 아마데이</div></div>
+      </a>
+      <a class="pc" href="https://www.youtube.com/playlist?list=PL7YeSU26INjdwiBNZLlQPwdVK2OBcmGHE" target="_blank" rel="noopener" aria-label="2025년 제10회 정기연주회 포스터, 유튜브 재생목록으로 이동">
+        <div class="ph"><img src="assets/poster-2025.jpg" alt="2025년 제10회 정기연주회 포스터"></div>
+        <div class="cap"><span class="yr">2025</span><span class="rn">제10회</span>
+          <div class="ti">제10회 정기연주회</div>
+          <div class="mt">티엘아이 아트센터<br>모차르트 K.157 · 칼라체 스페인 무곡</div></div>
+      </a>
+      <a class="pc" href="https://www.youtube.com/playlist?list=PL7YeSU26INjfUiGSnpY2-Yyv7ZlIG_v6l" target="_blank" rel="noopener" aria-label="2026년 제11회 정기연주회 포스터, 유튜브 재생목록으로 이동">
+        <div class="ph"><img src="assets/poster-2026.jpg" alt="2026년 제11회 정기연주회 포스터"></div>
+        <div class="cap"><span class="yr">2026</span><span class="rn">제11회</span>
+          <div class="ti">제11회 정기연주회</div>
+          <div class="mt">티엘아이 아트센터<br>보로딘 2번 · 보케리니 · 로드리고 · 미겔</div></div>
+      </a>
+    </div>
+
+    <div class="arch-note">
+      <span>2017년부터 2023년까지의 회차와 프로그램은 <a href="https://www.youtube.com/@animatomandolin" target="_blank" rel="noopener">유튜브 재생목록</a>에 연도별로 남아 있습니다.</span>
+      <span>포스터는 단체 제작물입니다.</span>
+    </div>
+  </div>
+</section>
+
+<section class="people" id="members">
+  <div class="people-band">
+    <img src="assets/band-stage5.jpg" alt="제11회 정기연주회에서 다섯 단원이 함께 연주하는 장면">
+    <div class="wrap">
+      <span class="lbl">05 / Members</span>
+      <h2>다섯 명의 연주자</h2>
+      <p class="lead">2009년 창단 멤버 4명이 만돌린 4중주를 이루고, 5중주에서는 클래식기타 주자가 함께합니다. 파트는 곡에 따라 순환 편성됩니다.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="credits">
+      <div class="cr">
+        <span class="idx">01</span>
+        <div class="nm">박민순<small>Park Minsoon</small></div>
+        <div class="inst">단장 · 만돌린 · 만돌론첼로 · 클래식기타</div>
+        <div class="ds">창단 멤버이자 단장. 숭실대학교 만돌린 오케스트라 동문연주단 악장을 맡고 있으며, 백석대학교 음악대학원에서 만돌린을 전공했습니다. 2008년과 2011년 만돌린 독주회를 열었습니다.</div>
+      </div>
+      <div class="cr">
+        <span class="idx">02</span>
+        <div class="nm">전혜정<small>Jeon Hyejung</small></div>
+        <div class="inst">만돌린 · 만돌론첼로</div>
+        <div class="ds">창단 멤버. 숭실대학교 만돌린 오케스트라 동기이며, 분당만돌린오케스트라에서도 활동합니다.</div>
+      </div>
+      <div class="cr">
+        <span class="idx">03</span>
+        <div class="nm">이기욱<small>Lee Giuk</small></div>
+        <div class="inst">만돌라 · 만돌린</div>
+        <div class="ds">창단 멤버. 박민순 단장의 후배로, 만돌라와 만돌린을 연주합니다.</div>
+      </div>
+      <div class="cr">
+        <span class="idx">04</span>
+        <div class="nm">김아름<small>Kim Areum</small></div>
+        <div class="inst">만돌린 · 만돌라</div>
+        <div class="ds">창단 멤버. 만돌린과 만돌라를 연주합니다.</div>
+      </div>
+      <div class="cr">
+        <span class="idx">05</span>
+        <div class="nm">안지용<small>An Jiyong</small></div>
+        <div class="inst">클래식기타</div>
+        <div class="ds">5중주 편성에서 클래식기타를 연주합니다.</div>
+      </div>
+    </div>
+
+    <div class="parts">
+      <span>제1만돌린</span><span>제2만돌린</span><span>만돌라</span><span>만돌론첼로</span><span>클래식기타</span>
+      <span class="note">PARTS ROTATE BY PIECE</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="251 123 657 440" role="img" aria-label="animato mandolin ensemble"> <title>animato mandolin ensemble</title> <path fill="currentColor" fill-rule="evenodd" d="M848.3 486.0L839.0 497.0L836.0 504.0L834.0 514.0L835.0 531.7L841.0 544.3L850.3 552.7L863.0 557.7L883.7 557.7L898.7 553.7L895.7 541.0L882.3 545.0L866.3 544.0L861.3 542.0L854.7 536.3L850.7 526.3L851.3 522.7L902.7 522.7L902.7 507.0L900.7 499.0L895.7 490.3L887.7 483.0L876.7 479.0L860.0 480.0ZM850.7 509.3L855.7 497.3L861.3 492.7L867.3 490.7L872.3 490.7L879.3 493.7L883.0 497.3L886.0 504.3L885.3 511.0L851.3 511.0ZM576.0 481.0L577.0 556.7L593.7 556.7L593.7 507.3L596.7 500.3L602.3 494.7L609.3 492.7L616.3 494.7L620.0 498.3L623.0 505.3L623.0 556.7L640.7 556.7L640.7 505.3L643.7 499.3L647.3 495.7L655.3 492.7L664.3 495.7L668.0 500.3L670.0 506.3L670.0 556.7L687.7 556.7L687.7 508.0L686.7 507.3L686.7 500.0L681.7 488.3L676.3 483.0L665.7 479.0L654.0 480.0L643.3 486.0L637.3 493.0L629.3 483.0L619.7 479.0L612.0 479.0L604.0 481.0L599.3 484.0L592.3 492.0L590.7 481.0ZM505.3 486.0L500.0 491.3L495.0 499.0L491.0 515.0L491.0 524.7L493.0 534.7L499.0 545.3L509.0 553.7L521.0 557.7L540.7 557.7L555.7 553.7L552.7 541.0L539.3 545.0L528.3 545.0L520.3 543.0L512.7 537.3L508.7 530.3L507.7 525.3L509.3 522.7L559.7 522.7L559.7 506.0L553.7 491.3L543.3 482.0L533.7 479.0L517.0 480.0ZM507.7 509.3L511.7 499.3L518.3 492.7L524.3 490.7L529.3 490.7L536.3 493.7L542.0 500.3L544.0 509.3L542.3 511.0L509.3 511.0ZM471.7 481.0L461.7 479.0L447.0 480.0L438.3 484.0L431.0 492.0L429.0 496.0L429.0 507.7L432.0 513.3L441.0 520.7L452.3 524.7L459.3 528.7L462.0 532.3L462.0 539.3L459.3 543.0L455.3 545.0L442.3 545.0L430.0 540.0L429.0 546.3L427.0 550.0L427.0 552.3L430.0 554.7L440.0 557.7L458.7 557.7L467.3 554.7L476.7 545.7L478.7 541.7L478.7 535.3L479.7 534.7L476.7 523.3L470.3 517.0L450.3 508.0L445.7 503.3L445.7 497.3L452.3 491.7L462.3 491.7L472.7 495.7L475.7 483.0ZM399.3 484.0L391.7 480.0L379.0 479.0L368.0 483.0L358.3 491.0L357.7 481.0L342.0 481.0L342.0 491.7L343.0 492.3L343.0 556.7L359.7 556.7L359.7 511.3L360.7 510.7L360.7 505.3L362.7 501.3L368.3 495.7L376.3 492.7L386.3 495.7L392.0 504.3L392.0 509.7L393.0 510.3L393.0 556.7L409.7 556.7L409.7 502.0L406.7 493.0ZM274.3 484.0L264.0 494.3L258.0 509.0L258.0 529.7L263.0 542.3L273.3 552.7L287.0 557.7L307.7 557.7L321.7 553.7L319.7 541.0L305.3 545.0L289.3 544.0L283.3 541.0L276.7 534.3L274.7 529.3L275.3 522.7L325.7 522.7L325.7 505.0L322.7 496.0L316.7 487.0L311.3 483.0L299.7 479.0L288.0 479.0L280.0 481.0ZM274.7 506.3L277.7 499.3L283.3 493.7L290.3 490.7L295.3 490.7L301.3 492.7L307.0 498.3L309.0 502.3L310.0 510.3L275.3 511.0ZM800.0 446.0L800.0 556.7L816.7 556.7L816.7 446.0ZM709.0 446.0L709.0 544.3L708.0 545.0L708.0 556.7L722.7 556.7L724.3 545.7L732.3 553.7L741.0 557.7L759.7 556.7L767.3 552.7L775.7 544.3L779.7 537.7L782.7 526.7L782.7 508.0L779.7 498.0L775.7 491.3L768.3 484.0L760.7 480.0L755.7 479.0L747.0 479.0L739.0 481.0L732.3 485.0L726.3 491.0L725.7 446.0ZM741.3 492.7L749.3 492.7L754.3 494.7L761.0 501.3L765.0 511.3L765.0 525.3L763.0 532.3L757.3 540.0L750.3 544.0L739.3 544.0L735.3 542.0L728.7 535.3L726.7 531.3L726.7 526.0L725.7 525.3L726.7 506.3L733.3 496.7ZM780.0 339.0L780.0 414.7L796.7 414.7L796.7 339.0ZM874.3 341.0L863.7 337.0L851.0 338.0L841.3 343.0L835.3 350.0L833.7 345.3L833.7 339.0L818.0 339.0L819.0 341.3L819.0 414.7L836.7 414.7L836.7 364.3L839.7 358.3L844.3 353.7L853.3 350.7L862.3 353.7L866.0 357.3L869.0 365.3L869.0 414.7L886.7 414.7L886.7 365.0L885.7 364.3L885.7 358.0L882.7 350.3ZM672.0 339.0L661.3 345.0L655.0 351.3L651.0 358.0L648.0 368.0L648.0 385.7L650.0 393.7L656.0 403.3L664.3 410.7L670.0 413.7L677.0 415.7L693.7 415.7L700.7 413.7L709.3 408.7L716.7 401.3L721.7 391.7L723.7 382.7L723.7 370.0L720.7 358.0L716.7 351.3L709.3 344.0L700.7 339.0L690.7 337.0L682.0 337.0ZM682.3 349.7L689.3 349.7L697.3 353.7L701.0 358.3L705.0 367.3L705.0 385.3L703.0 391.3L697.3 399.0L690.3 403.0L680.3 403.0L676.3 401.0L669.7 394.3L665.7 384.3L665.7 369.3L667.7 362.3L675.3 352.7ZM531.3 343.0L522.7 338.0L510.0 337.0L500.3 340.0L493.3 345.0L489.3 350.0L487.7 339.0L473.0 339.0L473.0 414.7L490.7 414.7L490.7 366.3L491.7 362.3L497.3 354.7L502.3 351.7L507.3 350.7L515.3 352.7L520.0 357.3L523.0 364.3L523.0 414.7L540.7 414.7L540.7 362.0L538.7 354.0ZM395.0 343.0L398.0 354.7L411.3 349.7L424.3 349.7L428.3 351.7L433.0 356.3L435.0 363.3L433.3 366.0L420.0 366.0L403.3 371.0L394.0 378.3L390.0 386.0L389.0 395.7L391.0 403.7L395.0 409.3L406.0 415.7L419.7 415.7L427.7 412.7L435.3 406.7L437.0 408.3L437.0 414.7L452.7 414.7L451.7 360.0L449.7 353.0L445.7 346.3L435.7 339.0L426.7 337.0L409.0 338.0ZM434.3 376.7L435.0 391.3L429.3 400.0L424.3 403.0L417.3 404.0L411.3 402.0L408.7 399.3L406.7 395.3L406.7 389.3L408.7 384.3L411.3 381.7L420.3 377.7ZM262.0 339.0L263.0 414.7L279.7 414.7L279.7 365.3L282.7 358.3L288.3 352.7L295.3 350.7L302.3 352.7L307.0 357.3L309.0 362.3L309.0 414.7L326.7 414.7L326.7 363.3L329.7 357.3L333.3 353.7L341.3 350.7L350.3 353.7L353.0 356.3L356.0 364.3L356.0 414.7L373.7 414.7L373.7 365.0L372.7 364.3L372.7 358.0L367.7 346.3L362.3 341.0L351.7 337.0L340.0 338.0L329.3 344.0L323.3 351.0L315.3 341.0L305.7 337.0L298.0 337.0L288.3 340.0L278.3 350.0L276.7 339.0ZM784.0 306.0L779.0 310.3L778.0 313.0L779.0 321.3L784.0 325.7L792.7 325.7L798.7 319.7L798.7 312.0L792.7 306.0ZM741.0 304.0L741.0 414.7L757.7 414.7L757.7 304.0ZM630.7 304.0L613.0 304.0L612.3 347.0L609.3 343.0L600.7 338.0L595.7 337.0L582.0 338.0L572.3 343.0L565.0 350.3L560.0 359.0L557.0 373.0L557.0 382.7L560.0 395.7L566.0 405.3L570.3 409.7L579.0 414.7L583.0 415.7L600.7 414.7L606.3 411.7L614.3 403.7L616.0 406.3L616.0 414.7L631.7 414.7L630.7 410.3ZM591.3 350.7L599.3 350.7L604.3 352.7L611.0 359.3L613.0 363.3L613.0 388.3L612.0 391.3L605.3 399.0L599.3 402.0L590.3 402.0L585.3 400.0L578.7 393.3L574.7 380.3L575.7 367.3L578.7 360.3L584.3 353.7ZM464.0 188.0L463.0 199.3L461.0 205.0L460.0 216.3L458.0 222.0L458.0 227.3L457.0 228.0L457.0 233.3L455.0 239.0L450.0 270.7L480.7 270.7L486.7 233.3L488.7 227.7L488.7 222.3L489.7 221.7L489.7 216.3L491.7 210.7L492.7 199.3L494.7 193.7L494.7 188.0ZM839.0 187.0L831.0 189.0L821.3 194.0L814.0 200.3L806.0 213.0L802.0 228.0L802.0 246.7L806.0 257.3L811.3 263.7L817.0 267.7L830.0 271.7L850.7 271.7L866.3 266.7L874.7 260.7L880.7 252.3L884.7 244.7L887.7 234.7L888.7 214.0L886.7 206.0L883.7 200.3L871.7 190.0L861.7 187.0ZM852.3 205.7L857.0 209.3L858.0 212.3L858.0 226.3L856.0 236.3L850.0 248.3L845.3 252.0L840.3 253.0L837.3 252.0L832.7 246.3L832.7 230.3L834.7 221.3L838.7 212.3L844.3 206.7ZM665.3 193.0L657.0 201.3L652.0 209.0L647.0 224.0L646.0 252.7L652.0 265.3L663.0 271.7L677.7 271.7L689.3 265.7L694.3 259.7L696.0 261.3L697.0 270.7L720.7 270.7L725.7 239.3L727.7 233.7L727.7 228.3L728.7 227.7L728.7 222.3L730.7 216.7L732.7 199.3L734.7 193.7L734.7 188.0L713.3 188.0L706.3 193.0L695.7 187.0L679.0 187.0L672.0 189.0ZM697.3 207.7L701.0 210.3L698.0 222.0L697.0 232.3L690.0 246.3L685.3 251.0L681.3 252.0L677.7 249.3L676.7 246.3L676.7 232.3L679.7 219.3L686.3 208.7L691.3 206.7ZM514.0 188.0L499.0 270.7L529.7 270.7L536.7 230.3L545.7 214.3L551.3 209.7L555.3 209.7L557.0 211.3L557.0 218.3L555.0 224.0L554.0 235.3L552.0 241.0L551.0 252.3L547.0 270.7L577.3 270.7L578.7 269.3L584.7 230.3L591.7 217.3L599.3 209.7L603.3 209.7L605.0 211.3L605.0 218.3L604.0 219.0L604.0 224.3L602.0 230.0L601.0 241.3L595.0 270.7L625.3 270.7L626.7 269.3L627.7 258.3L629.7 252.7L630.7 241.3L636.7 211.7L635.7 197.0L629.3 189.0L624.7 187.0L609.0 187.0L598.3 192.0L589.3 202.0L587.7 200.3L587.7 197.0L585.7 193.3L579.7 188.0L561.0 187.0L550.3 192.0L542.0 200.3L538.3 206.0L535.7 188.0ZM440.7 194.3L435.3 189.0L430.7 187.0L415.0 187.0L402.3 193.0L390.3 205.0L387.7 188.0L366.0 188.0L361.0 213.0L361.0 218.3L360.0 219.0L360.0 224.3L358.0 230.0L357.0 241.3L355.0 247.0L352.0 270.7L381.3 270.7L382.7 269.3L388.7 230.3L396.7 217.3L405.3 209.7L409.3 209.7L411.0 211.3L411.0 219.3L403.0 259.0L402.0 270.7L431.3 270.7L433.7 264.7L434.7 253.3L436.7 247.7L437.7 236.3L442.7 212.7L442.7 200.0ZM275.3 194.0L265.0 206.3L259.0 221.0L258.0 231.3L257.0 232.0L257.0 250.7L261.0 262.3L271.0 270.7L288.7 271.7L299.3 266.7L306.3 259.7L308.0 270.7L331.3 270.7L332.7 269.3L333.7 258.3L335.7 252.7L337.7 235.3L339.7 229.7L340.7 218.3L342.7 212.7L342.7 207.3L346.7 188.0L325.0 188.0L317.3 193.0L312.7 189.0L306.7 187.0L290.0 187.0L281.3 190.0ZM308.3 207.7L312.0 210.3L310.0 218.0L308.0 233.3L302.0 245.3L296.3 251.0L293.3 252.0L288.7 248.3L287.7 245.3L287.7 235.3L290.7 220.3L294.7 212.3L299.3 207.7L302.3 206.7ZM791.7 163.0L765.3 169.0L762.0 173.0L758.0 186.3L756.3 188.0L744.0 188.0L741.0 205.7L752.3 205.7L754.0 207.3L747.0 242.0L746.0 255.7L749.0 264.3L758.0 270.7L780.7 271.7L790.3 269.7L792.7 267.3L795.7 249.0L782.3 251.0L779.3 250.0L777.7 247.3L783.7 207.3L785.3 205.7L799.7 205.7L800.7 199.3L804.7 188.0L787.7 187.3Z"/> <path fill="#ef3c8b" d="M480.0 129.0L475.0 140.3L472.3 143.0L457.0 146.0L457.0 147.3L468.0 159.3L467.0 168.3L466.0 169.0L466.0 175.7L479.3 168.7L483.3 168.7L495.7 175.7L496.7 171.0L494.7 165.3L494.7 158.3L505.7 147.3L505.7 146.0L491.3 144.0L486.7 139.3L482.7 130.3Z"/> </svg></div>
+        <p>2009년에 창단한 아니마토 만돌린 앙상블은 바로크 현악 실내악부터 만돌린 오리지널 레퍼토리까지 폭넓게 다루는 만돌린 실내악단입니다. 정기연주회를 통해 4중주와 5중주 편성의 앙상블을 선보이고 있습니다.</p>
+      </div>
+      <div>
+        <h4>듣기</h4>
+        <a href="https://www.youtube.com/@animatomandolin" target="_blank" rel="noopener">유튜브 @animatomandolin</a>
+        <a href="https://soundcloud.com/pineful/sets/2026-03-14-2026-excerpts" target="_blank" rel="noopener">사운드클라우드 · 2026 실황</a>
+        <a href="https://www.youtube.com/watch?v=5efdDuszGXs" target="_blank" rel="noopener">대표 연주 · 보로딘 녹턴</a>
+      </div>
+      <div>
+        <h4>공지 및 문의</h4>
+        <a href="https://cafe.naver.com/animatomandolin" target="_blank" rel="noopener">네이버 카페 바로가기</a>
+        <a href="https://cafe.naver.com/animatomandolin" target="_blank" rel="noopener">공연 섭외 · 카페 게시판</a>
+        <a href="#archive">정기연주회 아카이브</a>
+      </div>
+    </div>
+    <div class="credit">
+      <span>사진 2026. 03. 14 제11회 정기연주회 실황, 포스터는 단체 제작물.</span>
+      <span>ⓒ 아니마토 만돌린 앙상블</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hdr = document.getElementById('top');
+  var onScroll = function(){ hdr.classList.toggle('on', window.scrollY > 30); };
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+
+  var els = document.querySelectorAll('.about-in, .sec-head, .prog-head, .prog-body, .perf, .media-grid, .rail, .rail-lbl, .posters, .people-band, .cr, .parts');
+  if (!('IntersectionObserver' in window)) { return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {rootMargin:'0px 0px -10% 0px', threshold:0.06});
+  [].forEach.call(els, function(el, i){
+    el.setAttribute('data-rv','');
+    el.style.setProperty('--d', Math.min(i % 5, 4) * 80 + 'ms');
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
