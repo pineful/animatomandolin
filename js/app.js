@@ -94,10 +94,6 @@ function concertNote(d) {
   return d.note || ''
 }
 
-function partLabels(d) {
-  return (c.partLabel && c.partLabel[d.n]) || d.parts.map((p) => p.label)
-}
-
 function summary(d) {
   const names = []
   d.parts.forEach((p) => p.works.forEach((w) => {
