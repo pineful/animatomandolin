@@ -244,31 +244,154 @@ p{margin:0}
 .media-note a{color:var(--gold-lt);border-bottom:1px solid rgba(201,166,107,.4);padding-bottom:1px}
 .media-note a:hover{color:#fff;border-color:#fff}
 
-/* ───────── 04 아카이브 */
-.archive{background:#070b17;padding:92px 0 100px;position:relative}
-.media::before,.archive::before,.people::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;z-index:2;
-  background:linear-gradient(90deg,rgba(242,236,221,0) 0%,rgba(242,236,221,.1) 22%,rgba(242,236,221,.14) 50%,rgba(242,236,221,.1) 78%,rgba(242,236,221,0) 100%)}
-.rail{position:relative;margin:6px 0 12px;height:30px;display:flex;align-items:center}
-.rail .bar{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(242,236,221,.16)}
-.rail .ticks{position:relative;display:flex;justify-content:space-between;width:100%}
-.rail i{display:block;width:1px;height:9px;background:rgba(242,236,221,.38)}
-.rail i.now{height:17px;background:var(--gold);box-shadow:0 0 12px rgba(201,166,107,.85)}
-.rail-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:rgba(242,236,221,.4);margin-bottom:40px}
-.posters{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
-.pc{display:block;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
-.pc .ph{border:1px solid rgba(242,236,221,.18);overflow:hidden;background:#ded4be;padding:9px;box-shadow:0 34px 60px -44px #000;transition:border-color .45s,box-shadow .45s}
-.pc .ph img{width:100%;aspect-ratio:3/4.15;object-fit:contain;background:#ded4be;transition:transform .9s cubic-bezier(.22,.61,.36,1),filter .6s;filter:saturate(.97)}
-.pc:hover{transform:translateY(-7px)}
-.pc:hover .ph{border-color:rgba(201,166,107,.55);box-shadow:0 40px 70px -40px rgba(0,0,0,.9)}
-.pc:hover .ph img{transform:scale(1.035);filter:saturate(1.04)}
-.pc .cap{padding-top:15px}
-.pc .cap .yr{font-family:var(--latin);font-size:25px;line-height:1;color:#f2ecdd;letter-spacing:.02em}
-.pc .cap .rn{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--gold);margin-left:9px}
-.pc .cap .ti{font-family:var(--serif);font-size:14px;line-height:1.55;margin-top:8px;color:rgba(242,236,221,.9)}
-.pc .cap .mt{font-family:var(--sans);font-size:11px;line-height:1.7;margin-top:5px;color:rgba(242,236,221,.42)}
-.arch-note{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:42px;padding-top:22px;border-top:1px solid rgba(242,236,221,.1);
-  font-size:12.5px;color:rgba(242,236,221,.48)}
-.arch-note a{color:var(--gold-lt);border-bottom:1px solid rgba(201,166,107,.35)}
+/* ───────── 04 아카이브 · 포스터 갤러리 */
+.archive{--paper:#efe8d6;background:#070b17;padding:92px 0 100px;position:relative}
+.ar-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:54px 34px;margin-top:2px}
+.ar-card{display:block;position:relative;width:100%;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  -webkit-appearance:none;appearance:none;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.ar-dlg [hidden]{display:none!important}
+.ar-mount{display:block;background:var(--paper);padding:12px 12px 0;box-shadow:0 26px 40px -34px rgba(0,0,0,.95);transition:box-shadow .5s}
+.ar-card img{width:100%;height:auto;aspect-ratio:7/10;object-fit:contain;background:var(--paper);filter:saturate(.96) contrast(1.01);transition:filter .5s}
+.ar-cap{display:block;padding:15px 2px 0}
+.ar-card .yr{display:block;font-family:var(--latin);font-size:22px;line-height:1;letter-spacing:.05em;color:var(--gold)}
+.ar-card .rn{display:block;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,221,.52)}
+.ar-card .ttl{display:block;margin-top:5px;font-family:var(--serif);font-size:15.5px;line-height:1.55;color:rgba(242,236,221,.94)}
+.ar-card .cmp{display:block;margin-top:5px;font-size:11.5px;line-height:1.7;color:rgba(242,236,221,.46)}
+.ar-plus{position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(8,13,22,.5);border:1px solid rgba(242,236,221,.34);color:rgba(242,236,221,.9);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:.35s;pointer-events:none}
+.ar-plus::before,.ar-plus::after{content:"";position:absolute;background:currentColor}
+.ar-plus::before{width:11px;height:1px}
+.ar-plus::after{width:1px;height:11px}
+@media (hover:hover){
+  .ar-card:hover{transform:translateY(-6px)}
+  .ar-card:hover .ar-mount{box-shadow:0 34px 50px -34px rgba(0,0,0,1)}
+  .ar-card:hover img{filter:saturate(1.04) contrast(1.02)}
+  .ar-card:hover .ttl{color:#fff}
+  .ar-card:hover .ar-plus{background:rgba(201,166,107,.92);border-color:rgba(201,166,107,.92);color:#0a0d14}
+}
+.ar-card:focus-visible .ar-plus{background:rgba(201,166,107,.92);border-color:rgba(201,166,107,.92);color:#0a0d14}
+.ar-card:nth-child(3n+2){margin-top:32px}
+.ar-card:nth-child(3n){margin-top:15px}
+
+.ar-tabs{display:flex;flex-wrap:wrap;margin-top:78px;border-bottom:1px solid rgba(201,166,107,.24)}
+.ar-tab{position:relative;min-height:48px;padding:15px 20px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(242,236,221,.55);transition:color .3s;text-align:center;word-break:keep-all}
+.ar-tab em{display:block;font-style:normal;margin-top:6px;font-size:10px;letter-spacing:.12em;text-transform:none;color:rgba(242,236,221,.4);transition:color .3s}
+.ar-tab:hover{color:rgba(242,236,221,.88)}
+.ar-tab::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;transition:transform .38s cubic-bezier(.22,.61,.36,1)}
+.ar-tab.is-on{color:#fff}
+.ar-tab.is-on em{color:rgba(242,236,221,.62)}
+.ar-tab.is-on::after{transform:none}
+
+.ar-panel{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;padding-top:34px}
+.ar-panel.is-on{display:grid;animation:arfade .5s ease both}
+@keyframes arfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ar-col h4{margin:0 0 12px;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.ar-list{list-style:none;margin:0;padding:0}
+.ar-list li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid rgba(242,236,221,.08);
+  font-size:12.5px;line-height:1.7;color:rgba(242,236,221,.72);word-break:keep-all;overflow-wrap:break-word}
+.ar-list li:last-child{border-bottom:1px solid rgba(242,236,221,.08)}
+.ar-list .td{font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:rgba(201,166,107,.8);padding-top:4px;white-space:nowrap}
+.ar-list li.cv{color:rgba(242,236,221,.9)}
+.ar-list li.cv .td{color:var(--gold-lt)}
+.ar-stat{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(242,236,221,.5)}
+.ar-stat b{font-weight:400;color:var(--gold-lt);margin-left:6px}
+.ar-tnote{margin-top:14px;font-size:11px;line-height:1.8;color:rgba(242,236,221,.42)}
+.ar-note{display:flex;justify-content:space-between;gap:18px 30px;flex-wrap:wrap;margin-top:44px;padding-top:20px;
+  border-top:1px solid rgba(242,236,221,.1);font-size:12px;line-height:1.8;color:rgba(242,236,221,.44)}
+.ar-note a{color:var(--gold-lt);border-bottom:1px solid rgba(201,166,107,.35)}
+.ar-note a:hover{color:#fff;border-color:#fff}
+
+/* 모달 */
+.ar-dlg{width:min(1080px,92vw);max-width:1080px;height:min(86svh,840px);max-height:92svh;margin:auto;padding:0;
+  border:1px solid rgba(201,166,107,.3);background:var(--slate-3);color:var(--ivory);overflow:hidden;box-shadow:0 50px 120px -50px #000}
+.ar-dlg::backdrop{background:rgba(3,5,10,.9)}
+.ar-dlg[open]{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.ar-dlg:focus{outline:none}
+.ar-dfig{position:relative;display:flex;align-items:center;justify-content:center;padding:26px;background:#080d16;
+  min-height:0;overflow:hidden;border-right:1px solid rgba(242,236,221,.06)}
+.ar-dfig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 60px -30px #000}
+.ar-dbody{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:38px 40px 42px;
+  scrollbar-width:thin;scrollbar-color:rgba(201,166,107,.35) transparent}
+.ar-dbody::-webkit-scrollbar{width:4px}
+.ar-dbody::-webkit-scrollbar-thumb{background:rgba(201,166,107,.3);border-radius:4px}
+.ar-dclose{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
+  color:rgba(242,236,221,.6);transition:.25s;z-index:2}
+.ar-dclose:hover{color:#fff;background:rgba(242,236,221,.08)}
+.ar-dclose svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+.ar-dbody h3{margin:12px 0 20px;font-size:26px;line-height:1.42;letter-spacing:-.01em;padding-right:26px;color:#f6f0e2}
+.ar-spec{margin:0 0 22px;border-top:1px solid rgba(242,236,221,.1)}
+.ar-spec > div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid rgba(242,236,221,.07)}
+.ar-spec dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,166,107,.9);padding-top:4px}
+.ar-spec dd{margin:0;font-size:13px;line-height:1.65;color:rgba(242,236,221,.86)}
+.ar-pgm .part{margin-bottom:24px}
+.ar-pgm .part:last-child{margin-bottom:0}
+.ar-pgm .part-lbl{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid rgba(201,166,107,.24)}
+.ar-pgm .work + .work{margin-top:14px}
+.ar-pgm .wk{font-size:14px;line-height:1.7;color:rgba(242,236,221,.94)}
+.ar-pgm .cmp{font-family:var(--latin);font-style:italic;font-size:16px;letter-spacing:.01em;color:var(--gold-lt)}
+.ar-pgm .ttl{margin-left:5px}
+.ar-pgm .mv{margin:5px 0 0;padding:0;list-style:none}
+.ar-pgm .mv li{font-size:11.5px;letter-spacing:.02em;color:rgba(242,236,221,.56);line-height:1.8}
+.ar-pgm .brk{margin:16px 0 18px;display:flex;align-items:center;gap:12px}
+.ar-pgm .brk span{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,166,107,.7)}
+.ar-pgm .brk::after{content:"";flex:1;height:1px;background:rgba(201,166,107,.2)}
+.ar-perf{margin-top:22px;padding-top:16px;border-top:1px solid rgba(242,236,221,.1);font-size:12px;line-height:1.85;color:rgba(242,236,221,.6)}
+.ar-perf b{font-weight:400;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(201,166,107,.8);margin-right:8px}
+.ar-src{margin-top:14px;padding:11px 13px;border-left:2px solid rgba(201,166,107,.4);background:rgba(201,166,107,.045);
+  font-size:11px;line-height:1.8;color:rgba(242,236,221,.58)}
+.ar-src b{display:block;font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(201,166,107,.85);margin-bottom:3px}
+.ar-dlink{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:rgba(201,166,107,.95);border-bottom:1px solid rgba(201,166,107,.4);padding-bottom:5px}
+.ar-dlink:hover{color:#fff;border-color:#fff}
+
+@media (max-width:1080px){
+  .ar-gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 26px}
+  .ar-card:nth-child(3n+2),.ar-card:nth-child(3n){margin-top:0}
+  .ar-card:nth-child(2n){margin-top:22px}
+  .ar-tabs{margin-top:62px}
+  .ar-tab{padding:14px 13px 13px;font-size:10px;letter-spacing:.1em}
+  .ar-panel{gap:0 40px}
+}
+@media (max-width:900px){
+  .ar-panel{grid-template-columns:1fr;gap:34px;padding-top:28px}
+}
+@media (max-width:760px){
+  .archive{padding:64px 0 70px}
+  .ar-gal{gap:32px 14px}
+  .ar-card:nth-child(2n){margin-top:14px}
+  .ar-mount{padding:7px 7px 0}
+  .ar-cap{padding-top:10px}
+  .ar-card .yr{font-size:17px}
+  .ar-card .rn{margin-top:6px;font-size:8.5px;letter-spacing:.09em}
+  .ar-card .ttl{margin-top:4px;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ar-card .cmp{display:none}
+  .ar-plus{top:13px;right:13px;width:28px;height:28px}
+  .ar-plus::before{width:9px}
+  .ar-plus::after{height:9px}
+  .ar-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:46px}
+  .ar-tab{padding:11px 4px 12px;font-size:9.5px;letter-spacing:.05em;line-height:1.4}
+  .ar-tab em{margin-top:4px;font-size:8.5px;letter-spacing:.03em}
+  .ar-list li{grid-template-columns:72px minmax(0,1fr);gap:9px;font-size:12px}
+  .ar-list .td{font-size:9px;letter-spacing:0;padding-top:3px}
+  .ar-note{font-size:11px}
+  .ar-dlg{width:100%;max-width:100%;height:100svh;max-height:100svh;margin:0;border:0}
+  .ar-dlg[open]{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .ar-dfig{padding:16px 16px 0;height:auto;border-right:0;background:#080d16}
+  .ar-dfig img{max-height:min(52svh,460px);box-shadow:none}
+  .ar-dbody{padding:20px 20px 46px;overflow:visible}
+  .ar-dbody h3{font-size:21px;margin:8px 0 16px;padding-right:0}
+  .ar-dclose{position:fixed;top:10px;right:10px;background:rgba(10,15,26,.9);border:1px solid rgba(242,236,221,.18)}
+  .ar-spec > div{grid-template-columns:40px minmax(0,1fr);gap:10px}
+  .ar-spec dd{font-size:12.5px}
+  .ar-pgm .wk{font-size:13px}
+  .ar-pgm .cmp{font-size:15px}
+}
 
 /* ───────── 05 단원 */
 .people{padding:0 0 112px;background:linear-gradient(180deg,#080c19 0%,#070b17 100%);position:relative}
@@ -358,7 +481,6 @@ footer{background:#04060d;border-top:1px solid rgba(242,236,221,.12);padding:76p
   .about-fig{order:-1}
   .media-grid{grid-template-columns:1fr;gap:40px}
   .prog-head{grid-template-columns:1fr;gap:30px}
-  .posters{grid-template-columns:repeat(3,1fr);row-gap:34px}
   .cr{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);row-gap:6px}
   .cr .ds{grid-column:2 / -1}
 }
@@ -406,13 +528,7 @@ footer{background:#04060d;border-top:1px solid rgba(242,236,221,.12);padding:76p
   .mvt .c{font-size:12px}
   .perf{grid-template-columns:1fr;gap:8px;margin-top:32px}
   .film figcaption{flex-direction:column;gap:4px}
-  .posters{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;scroll-padding-right:22px;padding-bottom:12px;margin:0 -22px;padding-left:22px;padding-right:22px;align-items:flex-start}
-  .pc{flex:0 0 72%;scroll-snap-align:start}
-  .pc .ph{padding:6px}
-  .pc .ph img{aspect-ratio:3/4.15;height:auto;width:100%;object-fit:contain}
-  .pc .cap .yr{font-size:21px}
   .archive{padding:64px 0 70px}
-  .rail-lbl{margin-bottom:26px}
   .people{padding-bottom:70px}
   .people-band{height:auto;min-height:0;display:block;align-items:initial}
   .people-band img{position:static;width:100%;height:auto;object-fit:initial;
@@ -603,57 +719,243 @@ footer{background:#04060d;border-top:1px solid rgba(242,236,221,.12);padding:76p
     <div class="sec-head">
       <div>
         <span class="lbl">04 / Archive</span>
-        <h2>정기연주회 아카이브</h2>
-        <p class="lead">2015년 제1회부터 2026년 제11회까지, 남아 있는 정기연주회 포스터를 모았습니다. 회차별 장소와 선곡을 함께 정리했습니다.</p>
+        <h2>포스터로 남은<br>열한 번의 무대</h2>
+        <p class="lead">2015년부터 2026년까지 정기연주회 포스터 열한 장을 한 벽에 걸었습니다. 포스터를 고르면 그 회차의 선곡과 편성이 열립니다. 아래에는 창단부터 지금까지의 연혁과 주요 활동을 시대별로 모았습니다.</p>
       </div>
-      <span class="aside">2015–2026<br>11 Concerts</span>
+      <span class="aside">2015 — 2026<br>11 Posters · 11 Programmes</span>
     </div>
 
-    <div class="rail" aria-hidden="true">
-      <span class="bar"></span>
-      <span class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="now"></i></span>
+    <div class="ar-gal">
+      <button class="ar-card" type="button" data-n="1" aria-haspopup="dialog" aria-label="제1회 정기연주회, 만돌린 콰르텟의 밤 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p01.jpg" alt="제1회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2015</span>
+          <span class="rn">제1회 정기연주회</span>
+          <span class="ttl">만돌린 콰르텟의 밤</span>
+          <span class="cmp">만돌린 4중주</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="2" aria-haspopup="dialog" aria-label="제2회 정기연주회, Animato meets Guitar — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p02.jpg" alt="제2회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2016</span>
+          <span class="rn">제2회 정기연주회</span>
+          <span class="ttl">Animato meets Guitar</span>
+          <span class="cmp">4중주 + 클래식기타</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="3" aria-haspopup="dialog" aria-label="제3회 정기연주회, 모차르트 · 차이콥스키 · 칼라체 외 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p03.jpg" alt="제3회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2017</span>
+          <span class="rn">제3회 정기연주회</span>
+          <span class="ttl">모차르트 · 차이콥스키 · 칼라체 외</span>
+          <span class="cmp">4중주 + 콘트라베이스</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="4" aria-haspopup="dialog" aria-label="제4회 정기연주회, 헨델 · 모차르트 · 보케리니 외 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p04.jpg" alt="제4회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2018</span>
+          <span class="rn">제4회 정기연주회</span>
+          <span class="ttl">헨델 · 모차르트 · 보케리니 외</span>
+          <span class="cmp">만돌린 5중주</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="5" aria-haspopup="dialog" aria-label="제5회 정기연주회, 10주년 콘서트 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p05.jpg" alt="제5회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2020</span>
+          <span class="rn">제5회 정기연주회</span>
+          <span class="ttl">10주년 콘서트</span>
+          <span class="cmp">4중주 · 기타 5중주</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="6" aria-haspopup="dialog" aria-label="제6회 정기연주회, 김병용 선생님 추모 음악회 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p06.jpg" alt="제6회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2021</span>
+          <span class="rn">제6회 정기연주회</span>
+          <span class="ttl">김병용 선생님 추모 음악회</span>
+          <span class="cmp">4중주 · 기타 5중주</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="7" aria-haspopup="dialog" aria-label="제7회 정기연주회, 바흐 · 비발디 · 무니에 외 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p07.jpg" alt="제7회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2022</span>
+          <span class="rn">제7회 정기연주회</span>
+          <span class="ttl">바흐 · 비발디 · 무니에 외</span>
+          <span class="cmp">만돌린 4중주</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="8" aria-haspopup="dialog" aria-label="제8회 정기연주회, 비발디 · 바흐 · 피아졸라 외 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p08.jpg" alt="제8회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2023</span>
+          <span class="rn">제8회 정기연주회</span>
+          <span class="ttl">비발디 · 바흐 · 피아졸라 외</span>
+          <span class="cmp">만돌린 4중주</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="9" aria-haspopup="dialog" aria-label="제9회 정기연주회, 비발디 · 바흐 · 칼라체 외 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p09.jpg" alt="제9회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2024</span>
+          <span class="rn">제9회 정기연주회</span>
+          <span class="ttl">비발디 · 바흐 · 칼라체 외</span>
+          <span class="cmp">만돌린 5중주</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="10" aria-haspopup="dialog" aria-label="제10회 정기연주회, 모차르트 · 코세키 · 칼라체 외 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p10.jpg" alt="제10회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2025</span>
+          <span class="rn">제10회 정기연주회</span>
+          <span class="ttl">모차르트 · 코세키 · 칼라체 외</span>
+          <span class="cmp">4중주 · 기타 5중주</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
+      <button class="ar-card" type="button" data-n="11" aria-haspopup="dialog" aria-label="제11회 정기연주회, 보로딘 · 보케리니 · 로드리고 외 — 프로그램 보기">
+        <span class="ar-mount"><img src="assets/posters/p11.jpg" alt="제11회 정기연주회 포스터" loading="lazy" decoding="async"></span>
+        <span class="ar-cap">
+          <span class="yr">2026</span>
+          <span class="rn">제11회 정기연주회</span>
+          <span class="ttl">보로딘 · 보케리니 · 로드리고 외</span>
+          <span class="cmp">4중주 · 기타 5중주</span>
+        </span>
+        <span class="ar-plus" aria-hidden="true"></span>
+      </button>
     </div>
-    <div class="rail-lbl"><span>2015 · 제1회</span><span>2026 · 제11회</span></div>
 
-    <div class="posters">
-      <a class="pc" href="https://www.youtube.com/@animatomandolin" target="_blank" rel="noopener" aria-label="2015년 제1회 정기연주회 포스터, 유튜브 채널로 이동">
-        <div class="ph"><img src="assets/poster-2015.jpg" alt="2015년 제1회 정기연주회 ‘만돌린 콰르텟의 밤’ 포스터"></div>
-        <div class="cap"><span class="yr">2015</span><span class="rn">제1회</span>
-          <div class="ti">만돌린 콰르텟의 밤</div>
-          <div class="mt">성남아트센터 앙상블씨어터<br>텔레만 · 모차르트 · 맥린 · 드보르작</div></div>
-      </a>
-      <a class="pc" href="https://www.youtube.com/@animatomandolin" target="_blank" rel="noopener" aria-label="2016년 제2회 정기연주회 포스터, 유튜브 채널로 이동">
-        <div class="ph"><img src="assets/poster-2016.jpg" alt="2016년 제2회 정기연주회 ‘Animato meets Guitar’ 포스터"></div>
-        <div class="cap"><span class="yr">2016</span><span class="rn">제2회</span>
-          <div class="ti">Animato meets Guitar</div>
-          <div class="mt">성남아트센터 앙상블씨어터<br>하이든 황제 · 보케리니 기타5중주</div></div>
-      </a>
-      <a class="pc" href="https://www.youtube.com/playlist?list=PL7YeSU26INjdCE87tK0apu_gRJt4tC_MD" target="_blank" rel="noopener" aria-label="2024년 제9회 정기연주회 포스터, 유튜브 재생목록으로 이동">
-        <div class="ph"><img src="assets/poster-2024.jpg" alt="2024년 제9회 정기연주회 포스터"></div>
-        <div class="cap"><span class="yr">2024</span><span class="rn">제9회</span>
-          <div class="ti">제9회 정기연주회</div>
-          <div class="mt">티엘아이 아트센터<br>비발디 · 바흐 · 칼라체 · 아마데이</div></div>
-      </a>
-      <a class="pc" href="https://www.youtube.com/playlist?list=PL7YeSU26INjdwiBNZLlQPwdVK2OBcmGHE" target="_blank" rel="noopener" aria-label="2025년 제10회 정기연주회 포스터, 유튜브 재생목록으로 이동">
-        <div class="ph"><img src="assets/poster-2025.jpg" alt="2025년 제10회 정기연주회 포스터"></div>
-        <div class="cap"><span class="yr">2025</span><span class="rn">제10회</span>
-          <div class="ti">제10회 정기연주회</div>
-          <div class="mt">티엘아이 아트센터<br>모차르트 K.157 · 칼라체 스페인 무곡</div></div>
-      </a>
-      <a class="pc" href="https://www.youtube.com/playlist?list=PL7YeSU26INjfUiGSnpY2-Yyv7ZlIG_v6l" target="_blank" rel="noopener" aria-label="2026년 제11회 정기연주회 포스터, 유튜브 재생목록으로 이동">
-        <div class="ph"><img src="assets/poster-2026.jpg" alt="2026년 제11회 정기연주회 포스터"></div>
-        <div class="cap"><span class="yr">2026</span><span class="rn">제11회</span>
-          <div class="ti">제11회 정기연주회</div>
-          <div class="mt">티엘아이 아트센터<br>보로딘 2번 · 보케리니 · 로드리고 · 미겔</div></div>
-      </a>
+    <div class="ar-tabs" role="tablist" aria-label="시대별 기록">
+        <button class="ar-tab is-on" type="button" role="tab" id="ar-tab-0" aria-controls="ar-era-0" aria-selected="true" tabindex="0" data-era="0">창단과 사랑방<em>2009–2014</em></button>
+        <button class="ar-tab" type="button" role="tab" id="ar-tab-1" aria-controls="ar-era-1" aria-selected="false" tabindex="-1" data-era="1">정기연주회의 시작<em>2015–2019</em></button>
+        <button class="ar-tab" type="button" role="tab" id="ar-tab-2" aria-controls="ar-era-2" aria-selected="false" tabindex="-1" data-era="2">10년 이후<em>2020–2026</em></button>
     </div>
+      <div class="ar-panel is-on" id="ar-era-0" role="tabpanel" aria-labelledby="ar-tab-0" data-era="0">
+        <div class="ar-col">
+          <h4>연혁</h4>
+          <ul class="ar-list">
+            <li><span class="td">2009.07.23</span><span>아니마토 만돌린 앙상블 창단</span></li>
+            <li><span class="td">2009.10.14</span><span>성남문화재단 사랑방문화클럽 가입</span></li>
+            <li><span class="td">2009.10.18</span><span>성남 기타페스티벌 ‘기타를 위한 앙상블 축제’ 초청, 데뷔 무대</span></li>
+            <li><span class="td">2009.11.20</span><span>성남 사랑방문화클럽 초청 연주회</span></li>
+            <li><span class="td">2009.12.20</span><span>The band of UCC Brothers 연주회 초청 공연 (압구정동 음악카페)</span></li>
+            <li><span class="td">2010. 01</span><span>숭실대학교 동문 연주팀 산하로 중주팀 구성, 매주 일요일 연습</span></li>
+            <li><span class="td">2010.04.10</span><span>숭실대학교 만돌린 오케스트라 동문 연주팀 정기연주회 참여</span></li>
+            <li><span class="td">2010.06.26</span><span>한국만돌린협회 페스티벌 연주</span></li>
+            <li><span class="td">2010.08.11</span><span>제37차 CBMC 한국대회 초청 연주 (대구, 관객 2,300명)</span></li>
+            <li><span class="td">2010.12.22</span><span>서울시립어린이병원 레인보우밴드 연주회 축하 찬조 연주</span></li>
+            <li><span class="td">2011.02.21</span><span>중주팀을 해체하고 콰르텟 중심으로 재구성</span></li>
+            <li><span class="td">2012–2014</span><span>성남 사랑방문화클럽 행사에서 활동</span></li>
+          </ul>
+          <p class="ar-stat"><span>정기연주회<b>0</b></span><span>포스터<b>0</b></span><span>주요 활동<b>8</b></span></p>
+        </div>
+        <div class="ar-col">
+          <h4>주요 활동</h4>
+          <ul class="ar-list">
+            <li><span class="td">2010.10.23</span><span>2010 백석음악대학원 정기연주회 (박민순)</span></li>
+            <li><span class="td">2011.05.14</span><span>장애인식개선 두리하나 건강걷기대회 축하 연주</span></li>
+            <li><span class="td">2011.07.02</span><span>국제기아대책기구와 함께하는 나눔콘서트</span></li>
+            <li><span class="td">2012.03.31</span><span>한마음 기타 콘서트 초청 연주</span></li>
+            <li><span class="td">2012.07.07</span><span>유니버설발레단 《로미오와 줄리엣》 공연 참여 (이기욱·김아름)</span></li>
+            <li><span class="td">2013.02.26</span><span>성남 ABN 아름방송 〈미니콘서트 울림〉 제162회 녹화</span></li>
+            <li><span class="td">2014.07.25</span><span>사랑방클럽 살롱콘서트 ‘튕기Go! 불Go! 흔들Go! 부르Go!’</span></li>
+            <li><span class="td">2014.09.13</span><span>2014 사랑방의 가을향기 콘서트</span></li>
+          </ul>
+          <p class="ar-tnote">단원이 다른 단체에서 함께한 연주를 포함합니다. 카페 전체 기록에서 대표 활동만 추렸습니다.</p>
+        </div>
+      </div>
+      <div class="ar-panel" id="ar-era-1" role="tabpanel" aria-labelledby="ar-tab-1" data-era="1">
+        <div class="ar-col">
+          <h4>연혁</h4>
+          <ul class="ar-list">
+            <li class="cv"><span class="td">2015.10.03</span><span>제1회 정기연주회 ‘만돌린 콰르텟의 밤’, 성남아트센터 앙상블씨어터</span></li>
+            <li class="cv"><span class="td">2016.10.08</span><span>제2회 정기연주회 ‘Animato meets Guitar’, 성남아트센터 앙상블씨어터</span></li>
+            <li class="cv"><span class="td">2017.12.16</span><span>제3회 정기연주회, 성남 티엘아이 아트센터</span></li>
+            <li class="cv"><span class="td">2018.12.01</span><span>제4회 정기연주회, 성남 티엘아이 아트센터</span></li>
+            <li><span class="td">2019</span><span>정기연주회 없이 협연과 찬조 연주로 활동</span></li>
+          </ul>
+          <p class="ar-stat"><span>정기연주회<b>4</b></span><span>포스터<b>4</b></span><span>주요 활동<b>6</b></span></p>
+        </div>
+        <div class="ar-col">
+          <h4>주요 활동</h4>
+          <ul class="ar-list">
+            <li><span class="td">2016.11.19</span><span>제5회 복정 어울림 빛 축제 연주</span></li>
+            <li><span class="td">2017.06.24</span><span>제15회 한국만돌린페스티벌 연주</span></li>
+            <li><span class="td">2017.08.10</span><span>피아니스트 안인모의 ‘미라클’, 박민순의 만돌린 세레나데</span></li>
+            <li><span class="td">2018.09.15</span><span>100인의 울림 ‘열정’ 연주 참여</span></li>
+            <li><span class="td">2019.07.06</span><span>제17회 한국만돌린협회 페스티벌 연주</span></li>
+            <li><span class="td">2019.11.16</span><span>보정역 생활문화센터 생활문화데이 연주</span></li>
+          </ul>
+          <p class="ar-tnote">단원이 다른 단체에서 함께한 연주를 포함합니다. 카페 전체 기록에서 대표 활동만 추렸습니다.</p>
+        </div>
+      </div>
+      <div class="ar-panel" id="ar-era-2" role="tabpanel" aria-labelledby="ar-tab-2" data-era="2">
+        <div class="ar-col">
+          <h4>연혁</h4>
+          <ul class="ar-list">
+            <li class="cv"><span class="td">2020.02.15</span><span>제5회 정기연주회 ‘10주년 콘서트’, 성남 티엘아이 아트센터</span></li>
+            <li class="cv"><span class="td">2021.03.13</span><span>제6회 정기연주회 ‘김병용 선생님 추모 음악회’, 성남 티엘아이 아트센터</span></li>
+            <li class="cv"><span class="td">2022.03.19</span><span>제7회 정기연주회, TLi Art Center</span></li>
+            <li class="cv"><span class="td">2023.04.01</span><span>제8회 정기연주회, 티엘아이 아트센터</span></li>
+            <li class="cv"><span class="td">2024.03.09</span><span>제9회 정기연주회, 티엘아이 아트센터</span></li>
+            <li class="cv"><span class="td">2025.03.15</span><span>제10회 정기연주회, TLI 아트센터</span></li>
+            <li class="cv"><span class="td">2026.03.14</span><span>제11회 정기연주회, TLI 아트센터</span></li>
+          </ul>
+          <p class="ar-stat"><span>정기연주회<b>7</b></span><span>포스터<b>7</b></span><span>주요 활동<b>11</b></span></p>
+        </div>
+        <div class="ar-col">
+          <h4>주요 활동</h4>
+          <ul class="ar-list">
+            <li><span class="td">2021.05.23</span><span>만나교회 로비콘서트</span></li>
+            <li><span class="td">2021.11.24</span><span>용인시 문화청춘 축제 온라인 공연 참여</span></li>
+            <li><span class="td">2022.09.20</span><span>한·독우정 음악회 (박민순·전혜정·이기욱·김아름)</span></li>
+            <li><span class="td">2022.10.29</span><span>만나교회 이주민영성훈련 ‘메뉴하’ 행사 연주</span></li>
+            <li><span class="td">2023.05.19</span><span>분당만돌린 스위스 연주 참여 (전혜정·김아름)</span></li>
+            <li><span class="td">2023.10.08</span><span>만나교회 다문화 축제 한마당 연주</span></li>
+            <li><span class="td">2024.04.06</span><span>숭실대학교 만돌린 오케스트라 창단 48주년 OB TEAM 연주회 참여</span></li>
+            <li><span class="td">2024.10.31</span><span>스위스-한국 만돌린앙상블 콘서트</span></li>
+            <li><span class="td">2025.01.25</span><span>일본 Ensemble Amedeo 정기연주회 참여 (전혜정·김아름)</span></li>
+            <li><span class="td">2025.11.01</span><span>명지대학교 유학생 건강검진 봉사 연주</span></li>
+            <li><span class="td">2026.08.22</span><span>해금자리 7주년 공연 찬조 연주</span></li>
+          </ul>
+          <p class="ar-tnote">단원이 다른 단체에서 함께한 연주를 포함합니다. 카페 전체 기록에서 대표 활동만 추렸습니다.</p>
+        </div>
+      </div>
 
-    <div class="arch-note">
-      <span>2017년부터 2023년까지의 회차와 프로그램은 <a href="https://www.youtube.com/@animatomandolin" target="_blank" rel="noopener">유튜브 재생목록</a>에 연도별로 남아 있습니다.</span>
-      <span>포스터는 단체 제작물입니다.</span>
+    <div class="ar-note">
+      <span>포스터 11점은 단체 제작물입니다. 2017년부터 각 회차 영상은 <a href="https://www.youtube.com/@animatomandolin" target="_blank" rel="noopener">유튜브 채널</a>의 재생목록에 회차별로 남아 있습니다.</span>
     </div>
   </div>
 </section>
+
+<dialog class="ar-dlg" id="ar-dlg" aria-labelledby="ar-dtitle">
+  <div class="ar-dfig"><img id="ar-dimg" alt=""></div>
+  <div class="ar-dbody">
+    <button class="ar-dclose" id="ar-dclose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>
+    </button>
+    <span class="lbl" id="ar-dkick"></span>
+    <h3 id="ar-dtitle"></h3>
+    <dl class="ar-spec" id="ar-dspec"></dl>
+    <div class="ar-pgm" id="ar-dprog"></div>
+    <p class="ar-perf" id="ar-dperf"></p>
+    <p class="ar-src" id="ar-dsrc"></p>
+    <a class="ar-dlink" id="ar-dyt" href="#" target="_blank" rel="noopener">유튜브에서 이 회차 영상 보기 ↗</a>
+  </div>
+</dialog>
 
 <section class="people" id="members">
   <div class="people-band">
@@ -758,6 +1060,117 @@ footer{background:#04060d;border-top:1px solid rgba(242,236,221,.12);padding:76p
     el.setAttribute('data-rv','');
     el.style.setProperty('--d', Math.min(i % 5, 4) * 80 + 'ms');
     io.observe(el);
+  });
+})();
+</script>
+<script>
+(function(){
+  const D = {"1":{"year":2015,"n":1,"sub":"만돌린 콰르텟의 밤","date":"2015. 10. 03 (토)","time":"19:00","venue":"성남아트센터 앙상블씨어터","form":"만돌린 4중주","ticket":"전석 1만원","perf":"제1만돌린 박민순 · 제2만돌린 김아름 · 콘트랄토 만돌라 이기욱 · 만돌론첼로 전혜정","note":null,"yt":"PL7YeSU26INjdBRe1fXkXbqBzPYJVBrg3B","parts":[{"works":[{"c":"G. P. 텔레만","t":"소나타 TWV 40:200","m":["I. Affettuoso","II. Allegro","III. Vivace"]},{"c":"W. A. 모차르트","t":"아이네 클라이네 나흐트무지크 K.525","m":["I. Allegro","II. Romanze. Andante","III. Menuetto","IV. Rondo. Allegro"]},{"brk":true},{"c":"M. 맥린","t":"탱고 ‘크로마티크’"},{"c":"A. 드보르자크","t":"현악4중주 12번 Op.93 ‘아메리칸’","m":["I. Allegro ma non troppo","II. Lento","III. Molto vivace","IV. Finale"]}]}]},"2":{"year":2016,"n":2,"sub":"Animato meets Guitar","date":"2016. 10. 08 (토)","time":"19:00","venue":"성남아트센터 앙상블씨어터","form":"4중주 + 클래식기타","ticket":"전석 1만원","perf":"박민순 · 김아름 · 이기욱 · 전혜정 · 클래식기타 서민석","note":"기타 주자 서민석은 카페 게시글 본문 표기입니다.","yt":"PL7YeSU26INjc-v00AKggOiu_FdEvzRf5R","parts":[{"works":[{"c":"C. 웨슬리","t":"4중주 2번","m":["I. Andante","II. Allegro","III. Tempo di minuetto"]},{"c":"J. 하이든","t":"현악4중주 C장조 Op.76 No.3 ‘황제’","m":["I. Allegro","II. Poco adagio. Cantabile","III. Menuetto","IV. Finale. Presto"]},{"brk":true},{"c":"G. 푸치니","t":"크리산테미"},{"c":"L. 보케리니","t":"서주와 판당고"},{"c":"C. 무니에","t":"4중주 G장조 Op.76","m":["I. Allegro","II. Quasi adagio e menuetto","III. Rondo finale"]}]}]},"3":{"year":2017,"n":3,"sub":null,"date":"2017. 12. 16 (토)","time":"19:00","venue":"성남 티엘아이 아트센터","form":"4중주 + 콘트라베이스","ticket":null,"perf":"M1 박민순 · M2 김아름 · Ma 이기욱 · Mc 전혜정 · 콘트라베이스 남두영","note":null,"yt":"PL7YeSU26INjffvENXkBijc0a7khzNoIh8","parts":[{"works":[{"c":"W. A. 모차르트","t":"현악4중주 12번 K.172","m":["I. Allegro spiritoso","II. Adagio","III. Menuetto","IV. Allegro assai"]},{"c":"P. 차이콥스키","t":"현악4중주 1번 Op.11 중 2악장","m":["II. Andante cantabile"]},{"brk":true},{"c":"R. 칼라체","t":"4중주 Op.58 ‘이딜리오’"},{"c":"O. 레스피기","t":"르네상스 류트를 위한 고대 무곡과 아리아 3번","m":["I. Italiana","II. Arie di corte","III. Siciliana","IV. Passacaglia"]}]}]},"4":{"year":2018,"n":4,"sub":null,"date":"2018. 12. 01 (토)","time":"17:00","venue":"성남 티엘아이 아트센터","form":"만돌린 5중주","ticket":null,"perf":"1st 이기욱 · 2nd 전혜정 · 만돌라 김아름 · 만돌론첼로 박민순 · 기타 안지용","note":"2018년 제4회부터 클래식기타 안지용이 5중주에 함께합니다.","yt":"PL7YeSU26INjdTYUcD1-uPbAF8BcQLzX4K","parts":[{"works":[{"c":"G. F. 헨델","t":"샹베르 모음곡 D장조","m":["I. Adagio","II. Allegro"]},{"c":"W. A. 모차르트","t":"디베르티멘토 D장조 K.136","m":["I. Allegro","II. Andante","III. Presto"]},{"brk":true},{"c":"L. 보케리니","t":"기타5중주 C장조 G.453","m":["I. Allegro maestoso assai","II. Andantino","III. Allegretto","IV. Maestoso e lento. 마드리드의 귀가"]},{"c":"R. 칼라체","t":"4대의 현악기와 기타를 위한 협주곡 Op.155"}]}]},"5":{"year":2020,"n":5,"sub":"10주년 콘서트","date":"2020. 02. 15 (토)","time":"17:00","venue":"성남 티엘아이 아트센터","form":"4중주 · 기타 5중주","ticket":null,"perf":null,"note":"카페 게시글에 팜플렛이 없어, 선곡은 유튜브 재생목록 ‘2020년 아니마토 만돌린 앙상블 10주년 콘서트’ 15트랙(6곡)으로 확인했습니다. 1·2부 경계는 팜플렛 미확보로 나누지 않고 트랙 순서대로 실었습니다.","yt":"PL7YeSU26INjev9y5KgrkrL3Ekf76X4xgC","parts":[{"label":null,"works":[{"c":"J. S. 바흐","t":"브란덴부르크 협주곡 1번 (현악4중주 편곡, L. Latham)","m":["I. Allegro","II. Adagio","III. Allegro","IV. Menuetto"]},{"c":"J. 하이든","t":"현악4중주 라단조 Op.76 No.2 ‘오선’","m":["I. Allegro","II. Andante o più tosto allegretto","III. Menuetto","IV. Vivace assai"]},{"c":"J. 슈나벨","t":"2대의 바이올린·비올라·첼로·기타를 위한 5중주"},{"c":"R. 칼라체","t":"트라몬토 Op.81"},{"c":"마리오네트","t":"Welcome to Café Mandolin"},{"c":"유재하","t":"사랑하기 때문에"}]}]},"6":{"year":2021,"n":6,"sub":"김병용 선생님 추모 음악회","date":"2021. 03. 13 (토)","time":"17:00","venue":"성남 티엘아이 아트센터","form":"4중주 · 기타 5중주","ticket":null,"perf":null,"note":"‘김병용 선생님 추모 음악회’는 카페 연혁 표기이며, 제6회 게시글 본문과 포스터에는 부제가 없습니다.","yt":"PL7YeSU26INje6BcUHx4j1opjcnSTk5lvx","parts":[{"works":[{"c":"J. S. 바흐","t":"브란덴부르크 협주곡 2번 BWV 1047","m":["I. Allegro moderato","II. Andante","III. Allegro assai"]},{"c":"F. X. 리히터","t":"현악4중주 1번 Op.5","m":["I. Allegro con brio","II. Andante poco","III. Rincontro"]},{"c":"A. 피아졸라","t":"샹과 푸가 (1977)"},{"brk":true},{"c":"A. 만","t":"천 개의 바람이 되어 (2001)"},{"c":"M. 리","t":"Snow Rose (2018)"},{"c":"C. 무니에","t":"4중주 D장조 Op.128","m":["I. Allegro decisio","II. Andante espressivo","III. Canonzetta","IV. Rondo"]}]}]},"7":{"year":2022,"n":7,"sub":null,"date":"2022. 03. 19 (토)","time":"17:00","venue":"TLi Art Center (성남시청 옆)","form":"만돌린 4중주","ticket":null,"perf":"1부 Mn1 이기욱 · Mn2 전혜정 · Ma 김아름 · Mc 박민순 / 2부 Mn1 박민순 · Mn2 이기욱 · Ma 김아름 · Mc 전혜정","note":null,"yt":"PL7YeSU26INjeI3tJ_cHhvoYGJVo9PJsg8","parts":[{"label":"1st Stage","works":[{"c":"J. S. 바흐","t":"브란덴부르크 협주곡 3번 BWV 1048","m":["I. Allegro","II. Adagio","III. Allegro"]},{"c":"A. 비발디","t":"2대의 바이올린을 위한 협주곡 가단조 RV522","m":["I. Allegro","II. Larghetto e spiritoso","III. Allegro"]}]},{"label":"2nd Stage","works":[{"c":"C. 무니에","t":"4중주 다장조 Op.203","m":["I. Adagio e tempo di marcia","II. Tempo di menuetto","III. Andantino cantabile","IV. Finale. Vivace"]},{"c":"A. 피아졸라","t":"아디오스 노니노 · 아베 마리아 · 요 소이 마리아"}]}]},"8":{"year":2023,"n":8,"sub":null,"date":"2023. 04. 01 (토)","time":"17:00","venue":"티엘아이 아트센터","form":"만돌린 4중주","ticket":"전석 10,000원 (예매 20% 할인)","perf":null,"note":null,"yt":"PL7YeSU26INjefjyQj0d6zAV6lYJeuw8zn","parts":[{"works":[{"c":"A. 비발디","t":"바이올린 협주곡 내림나장조 RV383a","m":["I. Allegro","II. Largo e cantabile","III. Allegro"]},{"c":"J. S. 바흐","t":"브란덴부르크 협주곡 4번 BWV 1049","m":["I. Allegro","II. Andante","III. Presto"]},{"brk":true},{"c":"A. 피아졸라","t":"오블리비언 · 에스쿠알로 · 셀로스"},{"c":"M. 맥린","t":"탱고 ‘크로마티크’"},{"c":"S. C. 포스터","t":"포스터 포푸리"}]}]},"9":{"year":2024,"n":9,"sub":null,"date":"2024. 03. 09 (토)","time":"17:00","venue":"티엘아이 아트센터","form":"만돌린 5중주","ticket":"전석 30,000원 (예매 20% 할인)","perf":"1부 Mn1 이기욱 · Mn2 전혜정 · Ma 김아름 · Mc 박민순 · Gt 안지용 / 2부 Mn1 박민순 · Mn2 이기욱 · Tenor Ma 김아름 · Mc 전혜정 · Gt 안지용","note":null,"yt":"PL7YeSU26INjdCE87tK0apu_gRJt4tC_MD","parts":[{"label":"1부 · 바로크 음악과 만돌린","works":[{"c":"A. 비발디","t":"삼중주 소나타 라단조 ‘라 폴리아’ RV63"},{"c":"J. S. 바흐","t":"브란덴부르크 협주곡 6번 BWV 1051","m":["I. Allegro","II. Adagio ma non troppo","III. Allegro"]}]},{"label":"2부 · 현대 만돌린 음악","works":[{"c":"R. 칼라체","t":"모멘토 리리코 Op.145"},{"c":"마리오네트","t":"Welcome to Café Mandolin"},{"c":"R. 무토","t":"여름의 레가타 · 벚꽃 흩날리는 오솔길"},{"c":"A. 아마데이","t":"해양 모음곡 Op.290","m":["I. 나이아드의 세레나데","II. 물결의 춤","III. 세이렌의 노래","IV. 트리톤의 도주"]}]}]},"10":{"year":2025,"n":10,"sub":null,"date":"2025. 03. 15 (토)","time":"17:00","venue":"TLI 아트센터","form":"4중주 · 기타 5중주","ticket":null,"perf":"1부 Mn1 김아름 · Mn2 전혜정 · Ma 이기욱 · Mc 박민순 / 2부 + Gt 안지용","note":null,"yt":"PL7YeSU26INjdwiBNZLlQPwdVK2OBcmGHE","parts":[{"label":"1부","works":[{"c":"W. A. 모차르트","t":"현악4중주 4번 C장조 K.157","m":["I. Allegro","II. Andante","III. Presto"]},{"c":"T. 코세키","t":"4중주를 위한 네 잎 클로버","m":["I. Antique Sonata","II. Twilight Waltz","III. Madrigal","IV. Rondino"]}]},{"label":"2부","works":[{"c":"R. 칼라체","t":"스페인 무곡 Op.105"},{"c":"R. 아오야마","t":"라스트 스페이스십"},{"c":"E. 앙굴로","t":"멕시코 모음곡 Op.16","m":["I. Jarabe colimeño","II. Serenata","III. Huapango criollo","IV. Vals","V. Polka"]}]}]},"11":{"year":2026,"n":11,"sub":null,"date":"2026. 03. 14 (토)","time":"17:00","venue":"TLI 아트센터","form":"4중주 · 기타 5중주","ticket":null,"perf":"1부 Mn1 김아름 · Mn2 전혜정 · Ma 이기욱 · Mc 박민순 / 2부 + Gt 안지용","note":"앙코르는 앙상블이 운영하는 사이트 표기이며, 카페 팜플렛에는 앙코르가 적혀 있지 않습니다.","yt":"PL7YeSU26INjfUiGSnpY2-Yyv7ZlIG_v6l","parts":[{"label":"1부 · 4중주","works":[{"c":"A. 보로딘","t":"현악4중주 2번","m":["I. Allegro moderato","II. Scherzo","III. Notturno","IV. Finale"]}]},{"label":"2부 · 5중주","works":[{"c":"L. 보케리니","t":"마드리드 거리의 밤 음악"},{"c":"J. 로드리고","t":"카나리오"},{"c":"A. C. 미겔","t":"시리우스로의 귀환","m":["I. Introduction","II. Cantabile","III. Largo. Allegro"]}]},{"label":"앙코르","works":[{"c":"S. 조플린","t":"The Easy Winners (arr. Hirai)"},{"c":"Coco OST","t":"기억해 줘 (arr. Hirai)"}]}]}};
+  const dlg = document.getElementById('ar-dlg');
+  const img = document.getElementById('ar-dimg');
+  const kick = document.getElementById('ar-dkick');
+  const title = document.getElementById('ar-dtitle');
+  const spec = document.getElementById('ar-dspec');
+  const prog = document.getElementById('ar-dprog');
+  const perf = document.getElementById('ar-dperf');
+  const src = document.getElementById('ar-dsrc');
+  const yt = document.getElementById('ar-dyt');
+  const pad = n => String(n).padStart(2,'0');
+
+  function renderProgram(parts){
+    prog.textContent = '';
+    parts.forEach(part => {
+      const box = document.createElement('div');
+      box.className = 'part';
+      if (part.label){
+        const l = document.createElement('span');
+        l.className = 'part-lbl';
+        l.textContent = part.label;
+        box.appendChild(l);
+      }
+      part.works.forEach(w => {
+        if (w.brk){
+          const b = document.createElement('p');
+          b.className = 'brk';
+          b.innerHTML = '<span>Intermission</span>';
+          box.appendChild(b);
+          return;
+        }
+        const work = document.createElement('div');
+        work.className = 'work';
+        const wk = document.createElement('div');
+        wk.className = 'wk';
+        const cmp = document.createElement('span');
+        cmp.className = 'cmp'; cmp.textContent = w.c;
+        const ttl = document.createElement('span');
+        ttl.className = 'ttl'; ttl.textContent = w.t;
+        wk.appendChild(cmp); wk.appendChild(ttl);
+        work.appendChild(wk);
+        if (w.m && w.m.length){
+          const ul = document.createElement('ul');
+          ul.className = 'mv';
+          w.m.forEach(m => { const li = document.createElement('li'); li.textContent = m; ul.appendChild(li); });
+          work.appendChild(ul);
+        }
+        box.appendChild(work);
+      });
+      prog.appendChild(box);
+    });
+  }
+
+  document.querySelectorAll('.ar-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = D[btn.dataset.n];
+      img.src = 'assets/posters/p' + pad(d.n) + '.jpg';
+      img.alt = '제' + d.n + '회 정기연주회 포스터';
+      kick.textContent = d.year + ' · 제' + d.n + '회';
+      title.textContent = d.sub || ('제' + d.n + '회 정기연주회');
+      const rows = [['일시', d.date + ' ' + d.time], ['장소', d.venue], ['편성', d.form]];
+      if (d.ticket) rows.push(['관람', d.ticket]);
+      spec.textContent = '';
+      rows.forEach(r => {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt'); dt.textContent = r[0];
+        const dd = document.createElement('dd'); dd.textContent = r[1];
+        row.appendChild(dt); row.appendChild(dd);
+        spec.appendChild(row);
+      });
+      renderProgram(d.parts);
+      if (d.perf){ perf.hidden = false; perf.innerHTML = '<b>연주</b>' + d.perf; }
+      else { perf.hidden = true; }
+      if (d.note){ src.hidden = false; src.innerHTML = '<b>기록</b>' + d.note; }
+      else { src.hidden = true; }
+      if (d.yt){ yt.hidden = false; yt.href = 'https://www.youtube.com/playlist?list=' + d.yt; }
+      else { yt.hidden = true; }
+      dlg.showModal();
+      dlg.querySelector('.ar-dbody').scrollTop = 0;
+    });
+  });
+
+  document.getElementById('ar-dclose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  const tabs = Array.from(document.querySelectorAll('.ar-tab'));
+  const panels = Array.from(document.querySelectorAll('.ar-panel'));
+  function select(i){
+    tabs.forEach((t, j) => {
+      const on = j === i;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p, j) => p.classList.toggle('is-on', j === i));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', e => {
+      let k = null;
+      if (e.key === 'ArrowRight') k = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') k = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') k = 0;
+      if (e.key === 'End') k = tabs.length - 1;
+      if (k !== null){ e.preventDefault(); select(k); tabs[k].focus(); }
+    });
   });
 })();
 </script>
