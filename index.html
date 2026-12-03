@@ -289,9 +289,16 @@ p{margin:0}
 .cr .nm small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,221,.34);margin-top:6px}
 .cr .inst{font-size:12px;letter-spacing:.03em;color:var(--gold-lt);line-height:1.9}
 .cr .ds{font-size:13.5px;line-height:1.9;color:rgba(242,236,221,.6)}
+.cr .ds a{color:inherit;border-bottom:1px solid rgba(201,166,107,.3);padding-bottom:1px;transition:.3s}
+.cr .ds a:hover{color:var(--gold-lt);border-color:rgba(201,166,107,.8)}
 .parts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:30px}
 .parts span{border:1px solid rgba(201,166,107,.34);padding:7px 14px;font-size:11.5px;letter-spacing:.04em;color:rgba(242,236,221,.72)}
 .parts span.note{border:0;color:rgba(242,236,221,.4);font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;padding-left:10px}
+.related{display:flex;align-items:baseline;gap:10px 14px;flex-wrap:wrap;margin:18px 0 0;font-size:11.5px;letter-spacing:.03em;color:rgba(242,236,221,.34)}
+.related .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,166,107,.55)}
+.related a{color:rgba(242,236,221,.55);border-bottom:1px solid rgba(201,166,107,.25);padding-bottom:2px;transition:.3s}
+.related a:hover{color:#fff;border-color:rgba(201,166,107,.8)}
+.related .sep{color:rgba(242,236,221,.22)}
 
 /* ───────── 하단 */
 footer{background:#04060d;border-top:1px solid rgba(242,236,221,.12);padding:76px 0 40px}
@@ -664,31 +671,31 @@ footer{background:#04060d;border-top:1px solid rgba(242,236,221,.12);padding:76p
         <span class="idx">01</span>
         <div class="nm">박민순<small>Park Minsoon</small></div>
         <div class="inst">단장 · 만돌린 · 만돌론첼로 · 클래식기타</div>
-        <div class="ds">창단 멤버이자 단장. 숭실대학교 만돌린 오케스트라 동문연주단 악장을 맡고 있으며, 백석대학교 음악대학원에서 만돌린을 전공했습니다. 2008년과 2011년 만돌린 독주회를 열었습니다.</div>
+        <div class="ds">창단 멤버이자 단장. <a href="https://www.mandolinorchestra.org" target="_blank" rel="noopener">숭실대학교 만돌린 오케스트라 동문연주단</a> 악장을 맡고 있으며, 백석대학교 음악대학원에서 만돌린을 전공했습니다. 2008년과 2011년 만돌린 독주회를 열었습니다.</div>
       </div>
       <div class="cr">
         <span class="idx">02</span>
         <div class="nm">전혜정<small>Jeon Hyejung</small></div>
         <div class="inst">만돌린 · 만돌론첼로</div>
-        <div class="ds">창단 멤버. 숭실대학교 만돌린 오케스트라 동기이며, 분당만돌린오케스트라에서도 활동합니다.</div>
+        <div class="ds">창단 멤버. 숭실대학교 만돌린 오케스트라 동기이며, <a href="http://www.bundangmandolin.com" target="_blank" rel="noopener">분당만돌린오케스트라</a>에서도 활동합니다.</div>
       </div>
       <div class="cr">
         <span class="idx">03</span>
         <div class="nm">이기욱<small>Lee Giuk</small></div>
         <div class="inst">만돌라 · 만돌린</div>
-        <div class="ds">창단 멤버. 영등초만돌린챔버·이솝만돌린앙상블 지휘자이자 만돌린샵 대표입니다.</div>
+        <div class="ds">창단 멤버. 영등초만돌린챔버·이솝만돌린앙상블 지휘자이자 <a href="https://mandolinshop.com" target="_blank" rel="noopener">만돌린샵</a> 대표입니다.</div>
       </div>
       <div class="cr">
         <span class="idx">04</span>
         <div class="nm">김아름<small>Kim Areum</small></div>
         <div class="inst">만돌린 · 만돌라</div>
-        <div class="ds">창단 멤버. 예원예술대학교 음악학과를 졸업했으며 분당만돌린오케스트라 부지휘자, 엠플러스만돌린앙상블 지휘자, 레페만돌린기타앙상블 만돌라 단원으로 활동합니다.</div>
+        <div class="ds">창단 멤버. 예원예술대학교 음악학과를 졸업했으며 <a href="http://www.bundangmandolin.com" target="_blank" rel="noopener">분당만돌린오케스트라</a> 부지휘자, 엠플러스만돌린앙상블 지휘자, 레페만돌린기타앙상블 만돌라 단원으로 활동합니다.</div>
       </div>
       <div class="cr">
         <span class="idx">05</span>
         <div class="nm">안지용<small>An Jiyong</small></div>
         <div class="inst">클래식기타</div>
-        <div class="ds">숭실대학교만돌린오케스트라 동문연주단 단원이며 5중주 편성에서 클래식기타를 연주합니다.</div>
+        <div class="ds"><a href="https://www.mandolinorchestra.org" target="_blank" rel="noopener">숭실대학교만돌린오케스트라 동문연주단</a> 단원이며 5중주 편성에서 클래식기타를 연주합니다.</div>
       </div>
     </div>
 
@@ -696,6 +703,13 @@ footer{background:#04060d;border-top:1px solid rgba(242,236,221,.12);padding:76p
       <span>제1만돌린</span><span>제2만돌린</span><span>만돌라</span><span>만돌론첼로</span><span>클래식기타</span>
       <span class="note">PARTS ROTATE BY PIECE</span>
     </div>
+
+    <p class="related">
+      <span class="rl">Related</span>
+      <a href="https://mandolinshop.com" target="_blank" rel="noopener">만돌린샵</a><span class="sep">·</span>
+      <a href="http://www.bundangmandolin.com" target="_blank" rel="noopener">분당만돌린오케스트라</a><span class="sep">·</span>
+      <a href="https://www.mandolinorchestra.org" target="_blank" rel="noopener">숭실대학교 만돌린 오케스트라 동문연주단</a>
+    </p>
   </div>
 </section>
 
