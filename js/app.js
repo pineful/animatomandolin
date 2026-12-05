@@ -109,6 +109,12 @@ function link(text, href) {
   return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(text) + '</a>'
 }
 
+// 연혁·활동 항목에 붙는 작은 유튜브 링크. 항목 날짜를 함께 읽어 줍니다.
+function ytLink(id, href) {
+  return '<a class="ar-yta" href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="' +
+    esc(id + ' · ' + t('archive.ytItem')) + '"><span class="tri" aria-hidden="true"></span>YouTube</a>'
+}
+
 /* ───────── 정적 문구 */
 
 function fillStatic() {
@@ -201,9 +207,10 @@ function renderArchive() {
     '" data-era="' + i + '">' + esc(tabNames[i]) + '<em>' + e.from + '–' + e.to + '</em></button>').join('')
 
   $('#ar-panels').innerHTML = ERAS.map((e, i) => {
-    const rows = (items) => items.map(([id, txt, cv]) =>
-      '<li' + (cv ? ' class="cv"' : '') + '><span class="td">' + esc(id) + '</span><span>' +
-      esc((c.tl && c.tl[id]) || txt) + '</span></li>').join('')
+    const rows = (items) => items.map(([id, txt, cv, yt]) =>
+      '<li' + (cv ? ' class="cv"' : '') + '><span class="td">' + esc(id) + '</span><span class="tx">' +
+      esc((c.tl && c.tl[id]) || txt) +
+      (yt ? ytLink(id, yt) : '') + '</span></li>').join('')
     return '<div class="ar-panel' + (i === 0 ? ' is-on' : '') + '" id="ar-era-' + i + '" role="tabpanel" aria-labelledby="ar-tab-' + i + '" data-era="' + i + '">' +
       '<div class="ar-col"><h4>' + esc(t('archive.hist')) + '</h4><ul class="ar-list">' + rows(e.hist) + '</ul>' +
       '<p class="ar-stat"><span>' + esc(t('archive.statC')) + '<b>' + e.stats.concerts + '</b></span>' +

@@ -112,6 +112,7 @@ export default {
     posterAlt: 'Poster of the {n} annual concert',
     etc: ' et al.',
     ytLink: 'Watch this concert on YouTube ↗',
+    ytItem: 'Watch on YouTube',
     note: 'The eleven posters are the ensemble’s own artwork. Since 2017 each concert’s video is kept by concert in the playlists of the {A}.',
     ytLabel: 'YouTube channel',
     intermission: 'Intermission',

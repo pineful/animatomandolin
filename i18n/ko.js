@@ -113,6 +113,7 @@ export default {
     posterAlt: '제{n}회 정기연주회 포스터',
     etc: ' 외',
     ytLink: '유튜브에서 이 회차 영상 보기 ↗',
+    ytItem: '유튜브 영상 보기',
     note: '포스터 11점은 단체 제작물입니다. 2017년부터 각 회차 영상은 {A}의 재생목록에 회차별로 남아 있습니다.',
     ytLabel: '유튜브 채널',
     intermission: 'Intermission',

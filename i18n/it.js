@@ -112,6 +112,7 @@ export default {
     posterAlt: 'Manifesto del concerto annuale · {n}',
     etc: 'e altri',
     ytLink: 'Guarda questo concerto su YouTube ↗',
+    ytItem: 'Guarda su YouTube',
     note: 'Gli undici manifesti sono opera dell’ensemble. Dal 2017 il video di ogni concerto è conservato concerto per concerto nelle playlist del {A}.',
     ytLabel: 'canale YouTube',
     intermission: 'Intervallo',

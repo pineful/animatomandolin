@@ -111,6 +111,7 @@ export default {
     posterAlt: '第{n}回定期演奏会のポスター',
     etc: 'ほか',
     ytLink: 'YouTubeでこの回の映像を見る ↗',
+    ytItem: 'YouTubeで見る',
     note: 'ポスター11点は団体の制作物です。2017年以降、各回の映像は{A}の再生リストに回ごとに残っています。',
     ytLabel: 'YouTubeチャンネル',
     intermission: '休憩',

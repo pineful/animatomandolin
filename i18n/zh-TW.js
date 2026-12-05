@@ -111,6 +111,7 @@ export default {
     posterAlt: '第{n}屆定期演奏會海報',
     etc: '等',
     ytLink: '在YouTube觀看該屆影像 ↗',
+    ytItem: '在YouTube觀看',
     note: '十一張海報為團體製作。自2017年起，各屆影像按屆保留在{A}的播放清單中。',
     ytLabel: 'YouTube頻道',
     intermission: '中場休息',

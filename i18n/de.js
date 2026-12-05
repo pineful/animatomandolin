@@ -112,6 +112,7 @@ export default {
     posterAlt: 'Plakat zum {n} Jahreskonzert',
     etc: 'u. a.',
     ytLink: 'Dieses Konzert auf YouTube ansehen ↗',
+    ytItem: 'Auf YouTube ansehen',
     note: 'Die elf Plakate sind eigene Arbeiten des Ensembles. Seit 2017 wird das Video jedes Konzerts Konzert für Konzert in den Playlists des {A} geführt.',
     ytLabel: 'YouTube-Kanals',
     intermission: 'Pause',
