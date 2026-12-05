@@ -45,7 +45,7 @@ export const ERAS = [
       ['2017.06.24', '제15회 한국만돌린페스티벌 연주', 0, 'https://www.youtube.com/playlist?list=PL7YeSU26INjfd24omn8oP_OKUDZYXSPDa'],
       ['2017.08.10', '피아니스트 안인모의 ‘미라클’, 박민순의 만돌린 세레나데'],
       ['2018.09.15', '100인의 울림 ‘열정’ 연주 참여'],
-      ['2019.07.06', '제17회 한국만돌린협회 페스티벌 연주'],
+      ['2019.07.06', '제17회 한국만돌린협회 페스티벌 연주', 0, 'https://www.youtube.com/playlist?list=PL7YeSU26INjfSGFa5_Krkh9MB8HUippmL'],
       ['2019.11.16', '보정역 생활문화센터 생활문화데이 연주', 0, 'https://www.youtube.com/watch?v=x3EPObozVas'],
     ],
     stats: { concerts: 4, posters: 4, acts: 6 },

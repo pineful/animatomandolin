@@ -418,6 +418,12 @@ function apply() {
   if (desc) desc.setAttribute('content', c.meta.desc)
   const ogLocale = $('meta[property="og:locale"]')
   if (ogLocale) ogLocale.setAttribute('content', c.meta.ogLocale)
+  // 대표 주소(canonical·og:url)를 지금 언어에 맞춥니다 — hreflang·sitemap 과 같은 규칙.
+  const selfUrl = code === 'ko' ? 'https://animatomandolin.kr/' : 'https://animatomandolin.kr/?lang=' + code
+  const canonical = $('link[rel="canonical"]')
+  if (canonical) canonical.setAttribute('href', selfUrl)
+  const ogUrl = $('meta[property="og:url"]')
+  if (ogUrl) ogUrl.setAttribute('content', selfUrl)
   fillStatic()
   if (currentN && $('#ar-dlg').open) refreshConcert(currentN)
   renderHero()
