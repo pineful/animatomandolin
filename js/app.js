@@ -1,4 +1,4 @@
-import { LOCALES, getContent, detectLocale, rememberLocale, hasContent } from '../i18n/index.js'
+import { LOCALES, getContent, detectLocale, rememberLocale, hasContent, localeFromQuery } from '../i18n/index.js'
 import { CONCERTS } from '../data/concerts.js'
 import { ERAS } from '../data/timeline.js'
 import { MEMBERS, RELATED, KO_COMPOSER, MEDIA, ONSTAGE_PERF, composerShort } from '../data/ensemble.js'
@@ -409,6 +409,13 @@ function observeReveal() {
 
 /* ───────── 언어 */
 
+const SITE_URL = 'https://animatomandolin.kr/'
+
+function canonicalUrl() {
+  const q = localeFromQuery()
+  return q && q !== 'ko' ? SITE_URL + '?lang=' + q : SITE_URL
+}
+
 function apply() {
   const html = document.documentElement
   html.lang = c.htmlLang
@@ -418,8 +425,9 @@ function apply() {
   if (desc) desc.setAttribute('content', c.meta.desc)
   const ogLocale = $('meta[property="og:locale"]')
   if (ogLocale) ogLocale.setAttribute('content', c.meta.ogLocale)
-  // 대표 주소(canonical·og:url)를 지금 언어에 맞춥니다 — hreflang·sitemap 과 같은 규칙.
-  const selfUrl = code === 'ko' ? 'https://animatomandolin.kr/' : 'https://animatomandolin.kr/?lang=' + code
+  // 대표 주소(canonical·og:url)를 화면 언어에 맞춥니다 — hreflang·sitemap 과 같은 규칙.
+  // 주소에 언어 지정(?lang=)이 없으면 대표 주소는 루트(/) 그대로입니다.
+  const selfUrl = canonicalUrl()
   const canonical = $('link[rel="canonical"]')
   if (canonical) canonical.setAttribute('href', selfUrl)
   const ogUrl = $('meta[property="og:url"]')
@@ -447,15 +455,15 @@ function setLang(next, push) {
   c = getContent(next)
   wdFmt = new Intl.DateTimeFormat(c.locale, { weekday: 'short', timeZone: 'UTC' })
   timeFmt = new Intl.DateTimeFormat(c.locale, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })
-  apply()
-  rememberLocale(next)
-  $('#lang-select').value = next
   if (push) {
     const u = new URL(location.href)
     if (next === 'ko') u.searchParams.delete('lang')
     else u.searchParams.set('lang', next)
     history.replaceState(null, '', u.toString())
   }
+  apply()
+  rememberLocale(next)
+  $('#lang-select').value = next
 }
 
 /* ───────── 시작 */
